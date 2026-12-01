@@ -67,8 +67,9 @@ def main() -> int:
             # 発売日や価格の変更は元データで上書きする（AIは通さない）
             known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability")})
             # 表示項目を増やす前に掲載した分は、もう一度AIに通して項目を補う
-            if not (known.get("status") == "published" and "title_ja" not in known.get("ai", {})
-                    and ai is not None and budget > 0):
+            retry = known.get("status") == "rejected" and not known.get("retried")
+            stale = known.get("status") == "published" and "title_ja" not in known.get("ai", {})
+            if not ((retry or stale) and ai is not None and budget > 0):
                 continue
             items.pop(it["id"])
         if not fetch.in_window(it, cfg, today) or budget <= 0 or ai is None:
@@ -76,13 +77,16 @@ def main() -> int:
         budget -= 1
         stat["new"] += 1
         try:
-            draft = ai_mod.clean_draft(ai.write(src))
+            draft = ai_mod.ground(ai_mod.clean_draft(ai.write(src)), src)
             entry = {"source": src, "first_seen": today.isoformat()}
+            if known:
+                entry["retried"] = True
             if not draft["include"]:
                 entry.update(status="excluded", reason=draft["exclude_reason"])
                 stat["excluded"] += 1
             else:
-                check = ai.verify(src, draft)
+                core = {k: v for k, v in draft.items() if k not in ("title_ja", "author", "publisher")}
+                check = ai.verify(src, core)
                 if check.get("ok") is True:
                     draft.pop("include")
                     entry.update(status="published", ai=draft)
