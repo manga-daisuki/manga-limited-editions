@@ -10,7 +10,7 @@ import time
 
 import requests
 
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
+API = "https://generativelanguage.googleapis.com/v1beta"
 
 WRITER_SYSTEM = """You prepare listings for an English-language site that tells overseas manga collectors about Japan-only special and limited editions.
 
@@ -43,44 +43,59 @@ class RateLimited(Exception):
 
 
 class Ai:
-    """GitHub Models を、リポジトリ付属の GITHUB_TOKEN で呼び出す（キーの登録は不要）。"""
+    """Gemini API（Google AI Studio の無料枠）を呼び出す。"""
 
     def __init__(self, models: list[str]):
-        self.token = os.environ["GITHUB_TOKEN"]
+        self.key = os.environ["GEMINI_API_KEY"]
         self.models = list(models)
+        self.discovered = False
 
     def _post(self, model: str, system: str, user: str):
         return requests.post(
-            ENDPOINT, timeout=90,
-            headers={"Authorization": f"Bearer {self.token}",
-                     "Accept": "application/vnd.github+json",
-                     "X-GitHub-Api-Version": "2022-11-28",
-                     "Content-Type": "application/json"},
-            json={"model": model, "messages": [{"role": "system", "content": system},
-                                               {"role": "user", "content": user}]})
+            f"{API}/models/{model}:generateContent", timeout=90,
+            headers={"x-goog-api-key": self.key, "Content-Type": "application/json"},
+            json={"system_instruction": {"parts": [{"text": system}]},
+                  "contents": [{"role": "user", "parts": [{"text": user}]}],
+                  "generationConfig": {"responseMimeType": "application/json"}})
+
+    def _discover(self) -> list[str]:
+        """設定したモデル名が使えないとき、いま使える Flash 系モデルを一覧から探す。"""
+        r = requests.get(f"{API}/models", params={"pageSize": 200},
+                         headers={"x-goog-api-key": self.key}, timeout=30)
+        if r.status_code >= 400:
+            raise RuntimeError(f"model list failed: {r.status_code} {r.text[:200]}")
+        skip = ("image", "tts", "live", "audio", "embedding", "robotics", "computer")
+        return [m["name"].split("/")[-1] for m in r.json().get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", [])
+                and "flash" in m["name"] and not any(x in m["name"] for x in skip)]
 
     def _ask(self, system: str, user: str) -> dict:
-        time.sleep(4)  # 1分あたりの回数制限にかからないよう間隔を空ける
-        last = ""
-        for model in list(self.models):
-            r = self._post(model, system, user)
-            if r.status_code == 429:
-                wait = int(r.headers.get("Retry-After") or 0)
-                if 0 < wait <= 70:
-                    time.sleep(wait + 1)
+        time.sleep(5)  # 1分あたりの回数制限にかからないよう間隔を空ける
+        for attempt in range(2):
+            last, limited = "", False
+            for model in list(self.models):
+                r = self._post(model, system, user)
+                if r.status_code == 429:
+                    time.sleep(30)
                     r = self._post(model, system, user)
                 if r.status_code == 429:
-                    raise RateLimited(r.text[:200])
-            if r.status_code >= 400:  # このモデルが使えない場合は次の候補を試す
-                last = f"{model}: {r.status_code} {r.text[:200]}"
-                continue
-            try:
-                content = r.json()["choices"][0]["message"]["content"]
-            except Exception:
-                last = f"{model}: {r.status_code} unexpected body {r.text[:300]!r}"
-                continue
-            self.models = [model] + [m for m in self.models if m != model]
-            return _parse_json(content)
+                    limited = True
+                    last = f"{model}: 429 {r.text[:200]}"
+                    continue
+                try:
+                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    content = "".join(p.get("text", "") for p in parts)
+                except Exception:  # このモデルが使えない場合は次の候補を試す
+                    last = f"{model}: {r.status_code} {r.text[:300]!r}"
+                    continue
+                self.models = [model] + [m for m in self.models if m != model]
+                return _parse_json(content)
+            if limited:
+                raise RateLimited(last)
+            if self.discovered:
+                break
+            self.discovered = True
+            self.models = self._discover()
         raise RuntimeError("AI call failed: " + last)
 
     def write(self, source: dict) -> dict:
