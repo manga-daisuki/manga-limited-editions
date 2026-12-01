@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-12-01",
+  "errors": 0,
+  "excluded": 0,
+  "fetched": 0,
+  "live": 0,
+  "new": 0,
+  "note": "missing secrets: RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY, ANTHROPIC_API_KEY",
+  "published": 0,
+  "rejected": 0
+ }
+]
