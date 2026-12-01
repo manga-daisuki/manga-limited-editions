@@ -4,7 +4,13 @@
 AIが書くのは説明文だけにして、事実の誤りが入り込む余地を小さくしている。
 """
 import json
+import os
 import re
+import time
+
+import requests
+
+ENDPOINT = "https://models.github.ai/inference/chat/completions"
 
 WRITER_SYSTEM = """You prepare listings for an English-language site that tells overseas manga collectors about Japan-only special and limited editions.
 
@@ -32,18 +38,44 @@ def _parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+class RateLimited(Exception):
+    """AIの無料枠の上限に達した。残りは翌日に回す。"""
+
+
 class Ai:
-    def __init__(self, model: str):
-        import anthropic
-        self.client = anthropic.Anthropic()  # ANTHROPIC_API_KEY を環境変数から読む
-        self.model = model
+    """GitHub Models を、リポジトリ付属の GITHUB_TOKEN で呼び出す（キーの登録は不要）。"""
+
+    def __init__(self, models: list[str]):
+        self.token = os.environ["GITHUB_TOKEN"]
+        self.models = list(models)
+
+    def _post(self, model: str, system: str, user: str):
+        return requests.post(
+            ENDPOINT, timeout=90,
+            headers={"Authorization": f"Bearer {self.token}",
+                     "Accept": "application/vnd.github+json",
+                     "Content-Type": "application/json"},
+            json={"model": model, "messages": [{"role": "system", "content": system},
+                                               {"role": "user", "content": user}]})
 
     def _ask(self, system: str, user: str) -> dict:
-        msg = self.client.messages.create(
-            model=self.model, max_tokens=700, system=system,
-            messages=[{"role": "user", "content": user}],
-        )
-        return _parse_json("".join(b.text for b in msg.content if b.type == "text"))
+        time.sleep(4)  # 1分あたりの回数制限にかからないよう間隔を空ける
+        last = ""
+        for model in list(self.models):
+            r = self._post(model, system, user)
+            if r.status_code == 429:
+                wait = int(r.headers.get("Retry-After") or 0)
+                if 0 < wait <= 70:
+                    time.sleep(wait + 1)
+                    r = self._post(model, system, user)
+                if r.status_code == 429:
+                    raise RateLimited(r.text[:200])
+            if r.status_code >= 400:  # このモデルが使えない場合は次の候補を試す
+                last = f"{model}: {r.status_code} {r.text[:200]}"
+                continue
+            self.models = [model] + [m for m in self.models if m != model]
+            return _parse_json(r.json()["choices"][0]["message"]["content"])
+        raise RuntimeError("AI call failed: " + last)
 
     def write(self, source: dict) -> dict:
         return self._ask(WRITER_SYSTEM, json.dumps(source, ensure_ascii=False))
