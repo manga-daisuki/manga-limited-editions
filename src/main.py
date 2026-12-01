@@ -17,7 +17,7 @@ SAMPLE = {"title": "サンプル漫画（3）特装版", "author": "見本 太�
           "salesDate": "2099年01月15日", "itemPrice": 2420}
 
 KEEP = ("title", "author", "publisherName", "isbn", "itemCaption",
-        "salesDate", "itemPrice", "itemUrl", "availability")
+        "salesDate", "itemPrice", "itemUrl", "availability", "category")
 
 
 def main() -> int:
@@ -66,7 +66,11 @@ def main() -> int:
         if known:
             # 発売日や価格の変更は元データで上書きする（AIは通さない）
             known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability")})
-            continue
+            # 表示項目を増やす前に掲載した分は、もう一度AIに通して項目を補う
+            if not (known.get("status") == "published" and "title_ja" not in known.get("ai", {})
+                    and ai is not None and budget > 0):
+                continue
+            items.pop(it["id"])
         if not fetch.in_window(it, cfg, today) or budget <= 0 or ai is None:
             continue
         budget -= 1
