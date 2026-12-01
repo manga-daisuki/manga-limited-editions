@@ -490,8 +490,22 @@
   "status": "published"
  },
  "4534530165985": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD"
+   ],
+   "bonus_ja": [
+    "CD"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This is the limited edition Blu-ray release for volume 10 of the TV anime Nige Jouzu no Wakagimi, bundled with a CD.",
+   "title_en": "Nige Jouzu no Wakagimi Vol. 10 (Blu-ray+CD) (Limited Edition)",
+   "title_ja": "逃げ上手の若君 第十巻 (Blu-ray+CD) (完全生産限定版)"
+  },
   "first_seen": "2026-12-02",
-  "reason": "The source does not mention a 'bonus CD', it only specifies '(Blu-ray+CD)'. The draft introduces the claim that the CD is a 'bonus item'.",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -506,7 +520,7 @@
    "salesDate": "2026年12月23日",
    "title": "BD/TVアニメ/逃げ上手の若君 第十巻(Blu-ray) (Blu-ray+CD) (完全生産限定版)【Pアップ"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "4534530166081": {
   "ai": {
@@ -1471,8 +1485,18 @@
   "status": "published"
  },
  "4540774389759": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This is an anime Blu-ray limited edition featuring the live tour of THE IDOLM@STER SHINY COLORS, presented across eight discs.",
+   "title_en": "\"THE IDOLM@STER SHINY COLORS 7th LIVE TOUR Rasen -Halo around-\" Blu-ray Limited Edition",
+   "title_ja": "THE IDOLM＠STER SHINY COLORS 7th LIVE TOUR 螺旋 -Halo around- Blu-ray 初回生産限定版"
+  },
   "first_seen": "2026-12-02",
-  "reason": "The title romanizes '螺旋' as 'Suisen', but the source title romanization/reading provided or standard for 螺旋 is 'rasen'.",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -1487,7 +1511,7 @@
    "salesDate": "2027年03月17日",
    "title": "BD 「THE IDOLM＠STER SHINY COLORS 7th LIVE TOUR 螺旋 -Halo around-」Blu-ray 初回生産限定版[ランティス]【送料無料】《０３月予約》"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "4540774611058": {
   "ai": {
@@ -1634,6 +1658,62 @@
   },
   "status": "excluded"
  },
+ "4988101235278": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This is a limited edition Blu-ray box set of the TV anime Akuma-kun (1989) featuring HD remastering.",
+   "title_en": "Akuma-kun (1989) HD Remaster Blu-ray BOX Limited Edition",
+   "title_ja": "悪魔くん(1989) HDリマスター Blu-ray BOX 初回生産限定版"
+  },
+  "first_seen": "2026-12-02",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/surpriseweb_bstd-21150-p12",
+   "isbn": "4988101235278",
+   "itemCaption": "【送料無料】2027年1月13日発売 TVアニメ (水木しげる、三田ゆう子、古川登志夫、深雪さなえ、永井一郎、佐藤順一、鈴木欽一郎、青木望)<br>2027年1月13日 発売",
+   "itemPrice": 55000,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/surpriseweb/bstd-21150-p12.html",
+   "kind": "bluray",
+   "publisherName": "ブランド登録なし",
+   "salesDate": "2027年01月13日",
+   "title": "【取寄商品】BD/TVアニメ/悪魔くん(1989) HDリマスター Blu-ray BOX(Blu-ray) (初回生産限定版)【Pアップ"
+  },
+  "status": "published"
+ },
+ "4988101235285": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This is a first production limited edition Blu-ray box set for the TV anime Akuma-kun (2023).",
+   "title_en": "Akuma-kun (2023) Blu-ray BOX (First Production Limited Edition)",
+   "title_ja": "悪魔くん(2023) Blu-ray BOX 初回生産限定版"
+  },
+  "first_seen": "2026-12-02",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/surprise-flower_bstd-21151",
+   "isbn": "4988101235285",
+   "itemCaption": "【送料無料】2027年1月13日発売 TVアニメ (水木しげる、梶裕貴、古川登志夫、白石涼子、花守ゆみり、ファイルーズあい、渋谷秀、井筒昭雄)<br>2027年1月13日 発売",
+   "itemPrice": 31350,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/bstd-21151.html",
+   "kind": "bluray",
+   "publisherName": "ブランド登録なし",
+   "salesDate": "2027年01月13日",
+   "title": "【取寄商品】BD/TVアニメ/悪魔くん(2023) Blu-ray BOX(Blu-ray) (初回生産限定版)"
+  },
+  "status": "published"
+ },
  "4988104188205": {
   "ai": {
    "author": "",
@@ -1770,8 +1850,18 @@
   "status": "published"
  },
  "4988104188304": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This is the limited production edition of the third season of The Apothecary Diaries anime on Blu-ray, containing Volume 4 with episodes 67 through 72.",
+   "title_en": "The Apothecary Diaries Season 3 Blu-ray Vol. 4 Limited Production Edition",
+   "title_ja": "『薬屋のひとりごと』第3期 Blu-ray 第4巻 初回生産限定版"
+  },
   "first_seen": "2026-12-02",
-  "reason": "Source indicates Season 3, but the source title literally says 『薬屋のひとりごと』第3期 (Wait, checking source: 'BD 『薬屋のひとりごと』第3期 Blu-ray 第4巻 初回生産限定版' - actually the source title mentions 第3期).",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -1786,7 +1876,7 @@
    "salesDate": "2027年08月21日",
    "title": "BD 『薬屋のひとりごと』第3期 Blu-ray 第4巻 初回生産限定版[東宝]《１０月予約》"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784040766430": {
   "ai": {
