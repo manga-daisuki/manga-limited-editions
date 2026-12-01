@@ -21,7 +21,10 @@ h1{font-size:1.5rem;line-height:1.3;margin:0 0 12px}
 h2{font-size:1.1rem;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;text-decoration:none;color:inherit}
 .card:hover{border-color:var(--accent)}
+.card{display:flex;gap:12px;align-items:center}
 .card .t{font-weight:600}
+.thumb{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff;flex:none}
+.cover{display:block;max-width:240px;width:100%;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
 .meta{color:var(--mute);font-size:.9rem}
 .tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:6px;color:var(--mute)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:18px 0}
@@ -83,12 +86,18 @@ def page(cfg: dict, title: str, body: str, path: str, desc: str = "") -> str:
 """
 
 
+def thumb(it: dict, cls: str = "thumb") -> str:
+    """Yahoo!ショッピングAPIが返す商品画像を表示する。画像がなければ何も出さない。"""
+    url = it["source"].get("image")
+    return f'<img class="{cls}" src="{e(url)}" alt="" loading="lazy">' if url else ""
+
+
 def card(cfg: dict, it: dict) -> str:
     base = cfg["site"]["base_url"].rstrip("/")
-    return (f'<a class="card" href="{base}/items/{e(it["id"])}.html">'
+    return (f'<a class="card" href="{base}/items/{e(it["id"])}.html">{thumb(it)}<div>'
             f'<div class="t">{e(it["ai"]["title_en"])}</div>'
             f'<div class="meta"><span class="tag">{e(it["ai"]["edition_type"])}</span>'
-            f'{e(fmt_date(it))} · {e(fmt_price(it))}</div></a>')
+            f'{e(fmt_date(it))} · {e(fmt_price(it))}</div></div></a>')
 
 
 def item_page(cfg: dict, it: dict) -> str:
@@ -98,6 +107,7 @@ def item_page(cfg: dict, it: dict) -> str:
         f'<a rel="sponsored noopener" href="{e(l["url"].replace("{isbn}", it["id"]))}">{e(l["name"])}</a>'
         for l in cfg["links"])
     body = f"""<h1>{e(ai['title_en'])}</h1>
+{thumb(it, 'cover')}
 <p class="jp">{e(ai.get('title_ja') or src.get('title') or '')}</p>
 <p>{e(ai['summary'])}</p>
 {f'<h2>Bonus items</h2><ul>{bonus}</ul>' if bonus else ''}
