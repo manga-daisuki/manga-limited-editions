@@ -23,7 +23,7 @@ Settings → Secrets and variables → Actions → New repository secret で、�
 |---|---|
 | RAKUTEN_APP_ID | 楽天ウェブサービスのアプリケーションID |
 | RAKUTEN_ACCESS_KEY | 楽天ウェブサービスのアクセスキー |
-| ANTHROPIC_API_KEY | Claude の APIキー |
+| GEMINI_API_KEY | Google AI Studio で発行する Gemini の APIキー（無料枠） |
 
 ## 調整するところ
 
