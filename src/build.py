@@ -88,15 +88,15 @@ def item_page(cfg: dict, it: dict) -> str:
         f'<a rel="sponsored noopener" href="{e(l["url"].replace("{isbn}", it["id"]))}">{e(l["name"])}</a>'
         for l in cfg["links"])
     body = f"""<h1>{e(ai['title_en'])}</h1>
-<p class="jp">{e(src.get('title') or '')}</p>
+<p class="jp">{e(ai.get('title_ja') or src.get('title') or '')}</p>
 <p>{e(ai['summary'])}</p>
 {f'<h2>Bonus items</h2><ul>{bonus}</ul>' if bonus else ''}
 <dl>
 <dt>Edition</dt><dd>{e(ai['edition_type'])}</dd>
 <dt>Release date (Japan)</dt><dd>{e(fmt_date(it))}</dd>
 <dt>Price</dt><dd>{e(fmt_price(it))}</dd>
-<dt>Author</dt><dd>{e(src.get('author') or '-')}</dd>
-<dt>Publisher</dt><dd>{e(src.get('publisherName') or '-')}</dd>
+<dt>Author</dt><dd>{e(ai.get('author') or src.get('author') or '-')}</dd>
+<dt>Publisher</dt><dd>{e(ai.get('publisher') or src.get('publisherName') or '-')}</dd>
 <dt>ISBN</dt><dd>{e(src.get('isbn') or '-')}</dd>
 <dt>Language</dt><dd>Japanese</dd>
 </dl>
