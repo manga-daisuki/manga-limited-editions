@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 
 import requests
 
@@ -29,7 +30,7 @@ Return a single JSON object and nothing else, with these keys:
 
 VERIFIER_SYSTEM = """You are a strict fact checker. You receive SOURCE (a product record in Japanese) and DRAFT (an English listing written from it).
 
-Fail the draft if it contains any claim that the SOURCE does not support: invented bonus items, plot or popularity statements, wrong volume number, wrong edition type, or a title that is not a romanization/translation of the source title. Romanization and translation themselves are allowed. Also fail it if "title_ja", "author" or "publisher" contain text that does not appear in the SOURCE.
+Fail the draft if it contains any claim that the SOURCE does not support: invented bonus items, plot or popularity statements, wrong volume number, wrong edition type, or a title that is not a romanization/translation of the source title. Romanization and translation themselves are allowed.
 
 Return a single JSON object and nothing else: {"ok": true or false, "issues": [short strings]}"""
 
@@ -123,6 +124,22 @@ class FakeAi:
 
     def verify(self, source: dict, draft: dict) -> dict:
         return {"ok": True, "issues": []}
+
+
+def ground(draft: dict, source: dict) -> dict:
+    """title_ja・author・publisher は、元データに実在する文字列だけを残す（AIの検品には回さない）。"""
+    if not draft.get("include"):
+        return draft
+
+    def norm(s) -> str:
+        return unicodedata.normalize("NFKC", str(s or "")).replace(" ", "")
+
+    hay = norm(" ".join(str(v) for v in source.values() if v))
+    for k in ("title_ja", "author", "publisher"):
+        parts = [p for p in re.split(r"[\s/／・,、]+", str(draft.get(k) or "")) if p]
+        if not parts or not all(norm(p) in hay for p in parts):
+            draft[k] = ""
+    return draft
 
 
 def clean_draft(d: dict) -> dict:
