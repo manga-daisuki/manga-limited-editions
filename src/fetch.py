@@ -66,14 +66,14 @@ def _get(params: dict) -> dict:
 
 
 def _mostly_blank(data: bytes) -> bool:
-    """画像の8割以上が同じ色なら、表紙ではなく「画像準備中」の絵とみなす。"""
+    """画像の6割以上が同じ色なら、表紙ではなく「画像準備中」の絵とみなす。"""
     try:
         from io import BytesIO
 
         from PIL import Image
         im = Image.open(BytesIO(data)).convert("RGB").resize((60, 60))
         px = [(r >> 4, g >> 4, b >> 4) for r, g, b in im.getdata()]
-        return max(px.count(c) for c in set(px)) / len(px) > 0.8
+        return max(px.count(c) for c in set(px)) / len(px) > 0.6
     except Exception:
         return False
 
