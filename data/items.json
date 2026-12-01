@@ -1,7 +1,16 @@
 {
  "9784040766744": {
+  "ai": {
+   "author": "額賀澪/モクモクれん",
+   "bonus_items": [],
+   "edition_type": "Special Edition",
+   "publisher": "KADOKAWA",
+   "summary": "This is a special edition of Hikari ga Shinda Natsu volume 3. Published by KADOKAWA, this release features the work of Mokumokuren and Mio Nukaga.",
+   "title_en": "Hikari ga Shinda Natsu 3 Special Edition",
+   "title_ja": "光が死んだ夏 3 特装版"
+  },
   "first_seen": "2026-12-01",
-  "reason": "The author field contains '額賀澪/モクモクれん', but the SOURCE has 'author': null.",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -14,11 +23,20 @@
    "salesDate": "2027年01月25日",
    "title": "〔予約〕光が死んだ夏 3 特装版/額賀澪/モクモクれん"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784065460580": {
+  "ai": {
+   "author": "ぴ−ちぴつと",
+   "bonus_items": [],
+   "edition_type": "Special Edition",
+   "publisher": "講談社",
+   "summary": "This is the special edition release of the fifth volume of Shugo Chara! Jewel Joker. The volume is published under the Premium KC imprint.",
+   "title_en": "Shugo Chara! Jewel Joker 5 Special Edition",
+   "title_ja": "特装版 しゅごキャラ! ジュエルジョ 5"
+  },
   "first_seen": "2026-12-01",
-  "reason": "title_ja contains text not present in the SOURCE (ー)",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -31,11 +49,22 @@
    "salesDate": "2026年12月11日",
    "title": "〔予約〕特装版 しゅごキャラ! ジュエルジョ 5"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784065460719": {
+  "ai": {
+   "author": "あなしん",
+   "bonus_items": [
+    "Booklet"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "講談社",
+   "summary": "This is a special edition of the ninth manga volume of Unmei no Hito ni Deau Hanashi. It includes a bonus booklet.",
+   "title_en": "Unmei no Hito ni Deau Hanashi (9) Special Edition with Booklet",
+   "title_ja": "運命の人に出会う話（9）小冊子付き特装版"
+  },
   "first_seen": "2026-12-01",
-  "reason": "publisher contains text '講談社' which does not appear in the publisherName field of the SOURCE",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -48,11 +77,20 @@
    "salesDate": "2026年12月11日",
    "title": "運命の人に出会う話（9）小冊子付き特装版 あなしん 講談社"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784065460788": {
+  "ai": {
+   "author": "リカチ",
+   "bonus_items": [],
+   "edition_type": "Special Edition",
+   "publisher": "講談社",
+   "summary": "This is the special edition of Hoshifuru Oukoku no Nina Volume 20 published by Kodansha under the Premium KC series.",
+   "title_en": "Hoshifuru Oukoku no Nina Volume 20 Special Edition",
+   "title_ja": "特装版 星降る王国のニナ 20"
+  },
   "first_seen": "2026-12-01",
-  "reason": "author contains 'リカチ' which does not appear in the SOURCE text (only in keywords)",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -65,7 +103,7 @@
    "salesDate": "2026年12月11日",
    "title": "〔予約〕特装版 星降る王国のニナ 20"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784065461587": {
   "ai": {
@@ -163,8 +201,19 @@
   "status": "published"
  },
  "9784099432492": {
+  "ai": {
+   "author": "日向夏/原作 倉田三ノ路/作画 しのとうこ/キャラクター原案",
+   "bonus_items": [
+    "Postcard book"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "サンデーGXコミックス",
+   "summary": "This special edition of the twenty-third manga volume comes with a bonus postcard book.",
+   "title_en": "Kusuriya no Hitorigoto: Maomao no Koukyuu Nazotoki Techou 23 Special Edition",
+   "title_ja": "薬屋のひとりごと〜猫猫の後宮謎解き手帳〜 23 【特装版】 ポストカードブック付き"
+  },
   "first_seen": "2026-12-01",
-  "reason": "author contains text that does not appear in the SOURCE",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -177,7 +226,7 @@
    "salesDate": "2026年12月09日",
    "title": "【送料無料】[本/雑誌]/薬屋のひとりごと〜猫猫の後宮謎解き手帳〜 23 【特装版】 ポストカードブック付き (サンデーGXコミックス)/日向夏/原作 倉田三"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784253021630": {
   "ai": {
@@ -230,8 +279,19 @@
   "status": "published"
  },
  "9784825000810": {
+  "ai": {
+   "author": "つきや",
+   "bonus_items": [
+    "Newly drawn acrylic glitter shikishi"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "コミックELMO",
+   "summary": "The seventeenth volume of this manga series comes in a limited edition. It includes a bonus acrylic glitter shikishi featuring a new illustration.",
+   "title_en": "Kumicho Musume to Sewagakari 17 Limited Edition",
+   "title_ja": "組長娘と世話係 17 【限定版】 描き下ろしアクリルラメ色紙付き"
+  },
   "first_seen": "2026-12-01",
-  "reason": "The author field contains 'つきや' which does not appear in the source data (author is null).; The publisher field contains 'マイクロマガジン社' which does not appear in the source data (publisherName is null).",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -244,7 +304,7 @@
    "salesDate": "2026年12月10日",
    "title": "[本/雑誌]/組長娘と世話係 17 【限定版】 描き下ろしアクリルラメ色紙付き (コミックELMO)/つきや(コミックス)"
   },
-  "status": "rejected"
+  "status": "published"
  },
  "9784825102743": {
   "first_seen": "2026-12-01",
