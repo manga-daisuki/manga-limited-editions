@@ -67,7 +67,7 @@ def page(cfg: dict, title: str, body: str, path: str, desc: str = "") -> str:
 <footer><div class="wrap">
 <p>Release dates and prices come from Japanese retailer data and can change. Always confirm on the store page before ordering.</p>
 {'<p>Some links are affiliate links. We may earn a commission at no extra cost to you.</p>' if cfg['links'] else ''}
-<p>Product data: Rakuten Books API. This site is not affiliated with any publisher.</p>
+<p>Product data: <a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a>. This site is not affiliated with any publisher.</p>
 </div></footer>
 </body></html>
 """
