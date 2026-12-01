@@ -53,5 +53,16 @@
   "note": "missing secrets: RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY",
   "published": 0,
   "rejected": 0
+ },
+ {
+  "date": "2026-12-01",
+  "errors": 0,
+  "excluded": 2,
+  "fetched": 13,
+  "live": 11,
+  "new": 13,
+  "note": "",
+  "published": 11,
+  "rejected": 0
  }
 ]
