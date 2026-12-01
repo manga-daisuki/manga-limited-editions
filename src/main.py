@@ -17,7 +17,7 @@ SAMPLE = {"title": "サンプル漫画（3）特装版", "author": "見本 太�
           "salesDate": "2099年01月15日", "itemPrice": 2420}
 
 KEEP = ("title", "author", "publisherName", "isbn", "itemCaption",
-        "salesDate", "itemPrice", "itemUrl", "availability", "category")
+        "salesDate", "itemPrice", "itemUrl", "availability", "category", "image")
 
 
 def main() -> int:
@@ -65,7 +65,7 @@ def main() -> int:
         known = items.get(it["id"])
         if known:
             # 発売日や価格の変更は元データで上書きする（AIは通さない）
-            known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability")})
+            known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability", "image", "itemUrl")})
             # 表示項目を増やす前に掲載した分は、もう一度AIに通して項目を補う
             retry = known.get("status") == "rejected" and not known.get("retried")
             stale = known.get("status") == "published" and "bonus_ja" not in known.get("ai", {})
