@@ -153,13 +153,59 @@ def item_page(cfg: dict, it: dict) -> str:
     return page(cfg, title(it), body, f"items/{it['id']}.html")
 
 
+def _weight(text: str) -> int:
+    """Xの文字数の数え方（半角1・全角2、上限280）に合わせた長さ。"""
+    return sum(1 if ord(c) < 0x1100 else 2 for c in text)
+
+
 def post_text(cfg: dict, it: dict) -> str:
-    lines = [f"【予約受付中】{title(it)}", f"発売日：{date_ja(it)}", f"価格：{price_ja(it)}"]
-    bonus = it["ai"].get("bonus_ja") or []
-    if bonus:
-        lines.append("特典：" + "、".join(bonus))
-    lines += ["▼詳細はプロフィールのリンクから", TAGS.get(kind_of(it)) or cfg["site"]["hashtags_ja"]]
-    return "\n".join(lines)
+    """投稿文。商品ページのリンクを入れ、Xの文字数上限に収まるよう特典を後ろから削る。"""
+    base = cfg["site"]["base_url"].rstrip("/")
+    url = f"{base}/ja/items/{it['id']}.html"
+    tags = TAGS.get(kind_of(it)) or cfg["site"]["hashtags_ja"]
+    name, bonus = title(it), list(it["ai"].get("bonus_ja") or [])
+
+    def make() -> tuple[str, int]:
+        lines = [f"【予約受付中】{name}", f"発売日：{date_ja(it)}", f"価格：{price_ja(it)}"]
+        if bonus:
+            lines.append("特典：" + "、".join(bonus))
+        head = "\n".join(lines) + "\n"
+        tail = "\n" + tags
+        return head + url + tail, _weight(head) + 23 + _weight(tail)  # リンクは長さに関係なく23字ぶん
+
+    text, size = make()
+    while size > 280 and bonus:
+        bonus.pop()
+        text, size = make()
+    while size > 280 and len(name) > 10:
+        name = name[:-2].rstrip() + "…"
+        text, size = make()
+    return text
+
+
+POSTS_JS = """<script>
+(function(){
+var KEY='copied',box=document.getElementById('hide');
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function draw(){var d=load(),left=0;
+document.querySelectorAll('.post').forEach(function(p){var when=d[p.dataset.id];
+p.classList.toggle('done',!!when);
+p.querySelector('.st').textContent=when?'コピー済み（'+when+'）':'';
+p.querySelector('.undo').style.display=when?'':'none';
+p.style.display=(when&&box.checked)?'none':'';if(!when)left++;});
+document.getElementById('left').textContent='未コピー '+left+'件';}
+document.querySelectorAll('.post').forEach(function(p){
+p.querySelector('.copy').addEventListener('click',function(){
+var t=p.querySelector('textarea');
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){t.select();document.execCommand('copy');});
+var d=load(),n=new Date();d[p.dataset.id]=(n.getMonth()+1)+'/'+n.getDate()+' '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2);save(d);draw();});
+p.querySelector('.undo').addEventListener('click',function(){var d=load();delete d[p.dataset.id];save(d);draw();});});
+try{box.checked=localStorage.getItem('hideCopied')==='1'}catch(e){}
+box.addEventListener('change',function(){try{localStorage.setItem('hideCopied',box.checked?'1':'0')}catch(e){}draw();});
+draw();
+})();
+</script>"""
 
 
 def build(cfg: dict, items: dict, today: dt.date) -> int:
@@ -183,13 +229,15 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
     for it in live:
         (out / "items" / f"{it['id']}.html").write_text(item_page(cfg, it), encoding="utf-8")
 
-    # SNS用の投稿文。新しく見つけた順に並べ、ボタンでコピーできるようにする
-    newest = sorted(live, key=lambda x: x.get("first_seen", ""), reverse=True)[:12]
+    # SNS用の投稿文。新しく見つけた順に並べる。コピーした記録は、見ている端末のブラウザに残す
+    newest = sorted(live, key=lambda x: x.get("first_seen", ""), reverse=True)[:40]
     blocks = "".join(
-        f'<div class="post"><textarea readonly rows="7">{e(post_text(cfg, i))}</textarea>'
-        '<button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);'
-        "this.textContent='コピーしました'\">コピー</button></div>" for i in newest)
-    posts = ('<h1>SNS用の投稿文</h1><p class="meta">新しく見つけた順です。ボタンでコピーして、そのまま投稿できます。</p>'
-             + (blocks or '<p class="meta">投稿文はまだありません。</p>'))
+        f'<div class="post" data-id="{e(i["id"])}"><textarea readonly rows="8">{e(post_text(cfg, i))}</textarea>'
+        '<button type="button" class="copy">コピー</button> <span class="st meta"></span> '
+        '<button type="button" class="undo">取り消し</button></div>' for i in newest)
+    posts = ('<h1>SNS用の投稿文</h1><p class="meta">新しく見つけた順です。ボタンでコピーして、そのまま投稿できます。'
+             'コピーした記録は、この端末のブラウザに残ります。</p>'
+             '<p><span id="left" class="meta"></span>　<label class="meta"><input type="checkbox" id="hide"> コピー済みを隠す</label></p>'
+             + (blocks or '<p class="meta">投稿文はまだありません。</p>') + POSTS_JS)
     (out / "posts.html").write_text(page(cfg, "SNS用の投稿文", posts, "posts.html"), encoding="utf-8")
     return len(live)

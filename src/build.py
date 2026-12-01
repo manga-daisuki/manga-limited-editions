@@ -37,6 +37,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;colo
 .post{margin:14px 0}
 .post textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .post button{margin-top:6px;padding:8px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit}
+.post.done textarea{opacity:.45}
+.post .undo{background:none;color:var(--mute);border:1px solid var(--line);padding:4px 10px;font-size:.85rem}
 .logo{width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-right:10px}
 .hero{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 20px}
 .filter{margin:8px 0 18px}
