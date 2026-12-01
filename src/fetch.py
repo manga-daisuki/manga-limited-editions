@@ -65,6 +65,19 @@ def _get(params: dict) -> dict:
     raise RuntimeError("Yahoo API: too many requests (429)")
 
 
+def _mostly_blank(data: bytes) -> bool:
+    """画像の8割以上が同じ色なら、表紙ではなく「画像準備中」の絵とみなす。"""
+    try:
+        from io import BytesIO
+
+        from PIL import Image
+        im = Image.open(BytesIO(data)).convert("RGB").resize((60, 60))
+        px = [(r >> 4, g >> 4, b >> 4) for r, g, b in im.getdata()]
+        return max(px.count(c) for c in set(px)) / len(px) > 0.8
+    except Exception:
+        return False
+
+
 def _drop_placeholder_images(items: list[dict]) -> None:
     """予約商品は表紙が未公開のことが多く、店が「画像なし」の絵を入れている。
     同じ画像が複数の商品で使われていたら仮の画像とみなし、表示しない。"""
@@ -75,7 +88,7 @@ def _drop_placeholder_images(items: list[dict]) -> None:
             continue
         try:
             r = requests.get(url, timeout=20)
-            ok = r.status_code == 200 and len(r.content) > 3000
+            ok = r.status_code == 200 and len(r.content) > 3000 and not _mostly_blank(r.content)
             digest = hashlib.sha1(r.content).hexdigest() if ok else ""
         except Exception:
             digest = ""
