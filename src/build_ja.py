@@ -3,6 +3,7 @@ import datetime as dt
 from html import escape as e
 from urllib.parse import quote
 
+from .build import thumb
 from .common import SITE
 from .fetch import parse_sales_date
 
@@ -58,9 +59,9 @@ def page(cfg: dict, head: str, body: str, path: str) -> str:
 
 def card(cfg: dict, it: dict) -> str:
     base = cfg["site"]["base_url"].rstrip("/")
-    return (f'<a class="card" href="{base}/ja/items/{e(it["id"])}.html">'
+    return (f'<a class="card" href="{base}/ja/items/{e(it["id"])}.html">{thumb(it)}<div>'
             f'<div class="t">{e(title(it))}</div>'
-            f'<div class="meta">発売日 {e(date_ja(it))} ・ {e(price_ja(it))}</div></a>')
+            f'<div class="meta">発売日 {e(date_ja(it))} ・ {e(price_ja(it))}</div></div></a>')
 
 
 def rakuten_link(cfg: dict, src: dict) -> str:
@@ -78,9 +79,10 @@ def item_page(cfg: dict, it: dict) -> str:
     src, ai = it["source"], it["ai"]
     bonus = "".join(f"<li>{e(b)}</li>" for b in ai.get("bonus_ja") or [])
     buy = rakuten_link(cfg, src)
-    if src.get("itemUrl"):
-        buy += f'<a rel="nofollow noopener" href="{e(src["itemUrl"])}">Yahoo!ショッピングで見る</a>'
+    other = (f'<p class="meta">ほかの販売店：<a rel="nofollow noopener" href="{e(src["itemUrl"])}">Yahoo!ショッピング</a></p>'
+             if src.get("itemUrl") else "")
     body = f"""<h1>{e(title(it))}</h1>
+{thumb(it, 'cover')}
 {f'<h2>特典・付属品</h2><ul>{bonus}</ul>' if bonus else ''}
 <dl>
 <dt>発売日</dt><dd>{e(date_ja(it))}</dd>
@@ -90,6 +92,7 @@ def item_page(cfg: dict, it: dict) -> str:
 <dt>ISBN</dt><dd>{e(src.get('isbn') or '-')}</dd>
 </dl>
 {f'<h2>購入・予約</h2><p class="buy">{buy}</p>' if buy else ''}
+{other}
 """
     return page(cfg, title(it), body, f"items/{it['id']}.html")
 
