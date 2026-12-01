@@ -2,11 +2,11 @@
 
 [site]
 name = "Japan Manga Limited Editions"
-tagline = "Release dates and bonus items for Japan-only special and limited edition manga."
+tagline = "Release dates and bonus items for Japan-only limited editions: manga, anime Blu-ray, theme-song CDs and art books."
 base_url = "https://manga-daisuki.github.io/manga-limited-editions"
 language = "en"
-name_ja = "漫画 特装版・限定版 予約情報"
-tagline_ja = "予約受付中の漫画の特装版・限定版を、発売日・価格・特典つきで毎日更新しています。"
+name_ja = "漫画・アニメ 限定版 予約情報"
+tagline_ja = "予約受付中の漫画の特装版、アニメBlu-ray・主題歌CDの限定盤、画集を、発売日・価格・特典つきで毎日更新しています。"
 hashtags_ja = "#漫画 #特装版 #限定版"
 
 [rakuten]
@@ -14,13 +14,41 @@ hashtags_ja = "#漫画 #特装版 #限定版"
 affiliate_id = "5a338f98.8ea371f9.5a338f99.c2a8ee6b"
 
 [fetch]
-# 商品名に含まれる語で検索する（Yahoo!ショッピングの予約商品が対象）
-keywords = ["特装版", "限定版", "同梱版"]
-# 検索語に足す語（漫画に絞るため）
-query_suffix = "コミック"
+# 1つの検索語につき何ページ（1ページ50件）まで取得するか
 pages_per_keyword = 2
 # 発売日がこの日数より前の商品は載せない
 keep_days_after_release = 30
+
+# 種類ごとの検索条件（Yahoo!ショッピングの予約商品が対象）
+#   keywords    商品名に含まれる語。この語で検索し、商品名に含まれるものだけ残す
+#   suffix      検索語に足す語（絞り込み用）
+#   genre_words 店のカテゴリ名にこの語のどれかが含まれるものだけ残す
+#   jan_prefix  JANコードの先頭（978 = 書籍）
+[[fetch.groups]]
+kind = "manga"
+keywords = ["特装版", "限定版", "同梱版"]
+suffix = "コミック"
+genre_words = ["コミック", "漫画", "マンガ"]
+jan_prefix = "978"
+
+[[fetch.groups]]
+kind = "bluray"
+keywords = ["完全生産限定版", "初回限定版", "初回生産限定版"]
+suffix = "アニメ Blu-ray"
+genre_words = ["アニメ"]
+
+[[fetch.groups]]
+kind = "cd"
+keywords = ["初回限定盤", "期間生産限定盤", "アニメ盤"]
+suffix = "アニメ 主題歌"
+genre_words = ["CD", "音楽", "アニメ"]
+
+[[fetch.groups]]
+kind = "artbook"
+keywords = ["画集", "設定資料集", "原画集"]
+suffix = ""
+genre_words = ["本", "コミック", "アニメ", "イラスト"]
+jan_prefix = "978"
 
 [ai]
 # Gemini API のモデル名。上から順に試し、使えたものを使う（どれも使えなければ自動で探す）
