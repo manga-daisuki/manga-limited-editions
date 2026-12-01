@@ -65,6 +65,30 @@ def _get(params: dict) -> dict:
     raise RuntimeError("Yahoo API: too many requests (429)")
 
 
+def _drop_placeholder_images(items: list[dict]) -> None:
+    """予約商品は表紙が未公開のことが多く、店が「画像なし」の絵を入れている。
+    同じ画像が複数の商品で使われていたら仮の画像とみなし、表示しない。"""
+    seen: dict[str, list[dict]] = {}
+    for it in items:
+        url = it.get("image")
+        if not url:
+            continue
+        try:
+            r = requests.get(url, timeout=20)
+            ok = r.status_code == 200 and len(r.content) > 3000
+            digest = hashlib.sha1(r.content).hexdigest() if ok else ""
+        except Exception:
+            digest = ""
+        if not digest:
+            it["image"] = None
+            continue
+        seen.setdefault(digest, []).append(it)
+    for group in seen.values():
+        if len(group) > 1:
+            for it in group:
+                it["image"] = None
+
+
 def fetch_all(cfg: dict) -> list[dict]:
     fc = cfg["fetch"]
     best, shown = {}, False
@@ -112,7 +136,9 @@ def fetch_all(cfg: dict) -> list[dict]:
             time.sleep(1.2)
             if len(hits) < 50:
                 break
-    return list(best.values())
+    items = list(best.values())
+    _drop_placeholder_images(items)
+    return items
 
 
 def in_window(item: dict, cfg: dict, today: dt.date) -> bool:
