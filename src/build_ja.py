@@ -54,9 +54,10 @@ def price_ja(it: dict) -> str:
     return f"{int(p):,}円（税込）" if p else "未定"
 
 
-def page(cfg: dict, head: str, body: str, path: str) -> str:
+def page(cfg: dict, head: str, body: str, path: str, image: str = "") -> str:
     s = cfg["site"]
     base = s["base_url"].rstrip("/")
+    image = image or f"{base}/assets/header.jpg"  # SNSに貼ったときのカード画像
     full = f"{head} | {s['name_ja']}" if head else s["name_ja"]
     return f"""<!doctype html>
 <html lang="ja"><head>
@@ -65,7 +66,7 @@ def page(cfg: dict, head: str, body: str, path: str) -> str:
 <meta name="description" content="{e(s['tagline_ja'])}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(s['tagline_ja'])}">
-<meta property="og:image" content="{base}/assets/header.jpg">
+<meta property="og:image" content="{e(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{e(base + '/ja/' + path)}">
 <link rel="stylesheet" href="{base}/style.css">
@@ -150,7 +151,7 @@ def item_page(cfg: dict, it: dict) -> str:
 {f'<h2>購入・予約</h2><p class="buy">{buy}</p>' if buy else ''}
 {other}
 """
-    return page(cfg, title(it), body, f"items/{it['id']}.html")
+    return page(cfg, title(it), body, f"items/{it['id']}.html", src.get("image") or "")
 
 
 def _weight(text: str) -> int:
