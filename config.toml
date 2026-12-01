@@ -1,0 +1,28 @@
+# サイトと自動処理の設定。ここを書き換えるだけで動作を調整できます。
+
+[site]
+name = "Japan Manga Limited Editions"
+tagline = "Release dates and bonus items for Japan-only special and limited edition manga."
+base_url = "https://manga-daisuki.github.io/manga-limited-editions"
+language = "en"
+
+[fetch]
+# 楽天ブックスのジャンルID（001001 = 漫画・コミック）
+genre_id = "001001"
+# タイトルに含まれる語で検索する
+keywords = ["特装版", "限定版", "同梱版"]
+pages_per_keyword = 2
+# 発売日がこの日数より前の商品は載せない
+keep_days_after_release = 30
+
+[ai]
+model = "claude-haiku-5-5"
+# 1回の実行でAIに処理させる新着の上限（費用の上限になる）
+max_new_items_per_run = 25
+
+# 購入先リンク。{isbn} が商品のISBNに置き換わります。
+# アフィリエイトの審査が通ったら、ここに追加します。
+# 例:
+# [[links]]
+# name = "Example Store"
+# url = "https://example.com/search?q={isbn}&aff=YOUR_ID"
