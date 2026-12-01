@@ -1,6 +1,7 @@
 """日本の読者向けページ（site/ja/）と、SNS用の投稿文ページを生成する。"""
 import datetime as dt
 from html import escape as e
+from urllib.parse import quote
 
 from .common import SITE
 from .fetch import parse_sales_date
@@ -42,6 +43,7 @@ def page(cfg: dict, head: str, body: str, path: str) -> str:
 <header><div class="wrap">
 <a class="brand" href="{base}/ja/">{e(s['name_ja'])}</a>
 <p>{e(s['tagline_ja'])}</p>
+<p>※当サイトはアフィリエイト広告（PR）を利用しています。</p>
 <nav><a href="{base}/ja/">予約受付中</a><a href="{base}/">English</a></nav>
 </div></header>
 <main class="wrap">{body}</main>
@@ -61,10 +63,23 @@ def card(cfg: dict, it: dict) -> str:
             f'<div class="meta">発売日 {e(date_ja(it))} ・ {e(price_ja(it))}</div></a>')
 
 
+def rakuten_link(cfg: dict, src: dict) -> str:
+    """ISBN（JAN）で楽天ブックスを検索するページへの、アフィリエイトリンクを組み立てる。"""
+    aid = (cfg.get("rakuten") or {}).get("affiliate_id")
+    code = "".join(c for c in str(src.get("isbn") or "") if c.isdigit())
+    if not aid or not code:
+        return ""
+    target = quote(f"https://books.rakuten.co.jp/search?sitem={code}", safe="")
+    url = f"https://hb.afl.rakuten.co.jp/hgc/{aid}/?pc={target}&m={target}"
+    return f'<a rel="sponsored nofollow noopener" href="{e(url)}">楽天ブックスで予約・購入</a>'
+
+
 def item_page(cfg: dict, it: dict) -> str:
     src, ai = it["source"], it["ai"]
     bonus = "".join(f"<li>{e(b)}</li>" for b in ai.get("bonus_ja") or [])
-    buy = f'<a rel="nofollow noopener" href="{e(src["itemUrl"])}">Yahoo!ショッピングで見る</a>' if src.get("itemUrl") else ""
+    buy = rakuten_link(cfg, src)
+    if src.get("itemUrl"):
+        buy += f'<a rel="nofollow noopener" href="{e(src["itemUrl"])}">Yahoo!ショッピングで見る</a>'
     body = f"""<h1>{e(title(it))}</h1>
 {f'<h2>特典・付属品</h2><ul>{bonus}</ul>' if bonus else ''}
 <dl>
