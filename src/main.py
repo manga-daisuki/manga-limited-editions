@@ -12,6 +12,10 @@ from . import ai as ai_mod
 from . import build, fetch
 from .common import ITEMS_FILE, ROOT, STATS_FILE, load_config, load_json, save_json
 
+SAMPLE = {"title": "サンプル漫画（3）特装版", "author": "見本 太郎", "publisherName": "見本出版",
+          "isbn": "9780000000019", "itemCaption": "アクリルスタンド付き特装版。",
+          "salesDate": "2099年01月15日", "itemPrice": 2420}
+
 KEEP = ("title", "author", "publisherName", "isbn", "itemCaption",
         "salesDate", "itemPrice", "itemUrl", "availability")
 
@@ -31,14 +35,22 @@ def main() -> int:
             it["id"] = fetch.item_id(it)
         ai = ai_mod.FakeAi()
     else:
-        missing = [k for k in ("RAKUTEN_APP_ID", "RAKUTEN_ACCESS_KEY", "ANTHROPIC_API_KEY")
-                   if not os.environ.get(k)]
+        missing = [k for k in ("RAKUTEN_APP_ID", "RAKUTEN_ACCESS_KEY") if not os.environ.get(k)]
+        ai = ai_mod.Ai(cfg["ai"]["models"]) if os.environ.get("GITHUB_TOKEN") else None
         if missing:
             stat["note"] = "missing secrets: " + ", ".join(missing)
-            print("::warning::" + stat["note"] + " — 収集とAI処理を飛ばし、サイトだけ再生成します")
+            print("::warning::" + stat["note"] + " — 収集を飛ばし、サイトだけ再生成します")
+            if ai:  # 楽天のキーがまだでも、AIが動くかだけ確かめておく
+                try:
+                    draft = ai_mod.clean_draft(ai.write(SAMPLE))
+                    print("::notice::AI test ok:", draft, ai.verify(SAMPLE, draft))
+                except Exception as ex:
+                    print(f"::error::AI test failed: {ex}")
             ai = None
+        elif ai is None:
+            stat["note"] = "GITHUB_TOKEN missing"
+            print("::error::" + stat["note"])
         else:
-            ai = ai_mod.Ai(cfg["ai"]["model"])
             try:
                 fetched = fetch.fetch_all(cfg)
             except Exception as ex:  # 取得に失敗しても、既存データでサイトは更新する
@@ -75,6 +87,10 @@ def main() -> int:
                     entry.update(status="rejected", reason="; ".join(map(str, check.get("issues", [])))[:300])
                     stat["rejected"] += 1
             items[it["id"]] = entry
+        except ai_mod.RateLimited as ex:  # 無料枠の上限。残りは翌日に回す
+            stat["note"] = f"AI rate limited: {ex}"
+            print("::warning::" + stat["note"])
+            break
         except Exception as ex:  # この商品は記録せず、翌日もう一度試す
             stat["errors"] += 1
             print(f"::warning::item {it['id']} skipped: {ex}")
