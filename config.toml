@@ -7,10 +7,10 @@ base_url = "https://manga-daisuki.github.io/manga-limited-editions"
 language = "en"
 
 [fetch]
-# 楽天ブックスのジャンルID（001001 = 漫画・コミック）
-genre_id = "001001"
-# タイトルに含まれる語で検索する
+# 商品名に含まれる語で検索する（Yahoo!ショッピングの予約商品が対象）
 keywords = ["特装版", "限定版", "同梱版"]
+# 検索語に足す語（漫画に絞るため）
+query_suffix = "コミック"
 pages_per_keyword = 2
 # 発売日がこの日数より前の商品は載せない
 keep_days_after_release = 30
