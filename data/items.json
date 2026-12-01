@@ -1,15 +1,7 @@
 {
  "9784040766744": {
-  "ai": {
-   "author": "額賀澪/モクモクれん",
-   "bonus_items": [],
-   "edition_type": "Special Edition",
-   "publisher": "KADOKAWA",
-   "summary": "This is a special edition of Hikari ga Shinda Natsu volume 3. Published by KADOKAWA, this release features the work of Mokumokuren and Mio Nukaga.",
-   "title_en": "Hikari ga Shinda Natsu 3 Special Edition",
-   "title_ja": "光が死んだ夏 3 特装版"
-  },
   "first_seen": "2026-12-01",
+  "reason": "This record describes a novel or a book with a non-manga author listed (Mio Nukaga alongside Mokumokuren), and lacks explicitly named manga bonus items in the record.",
   "retried": true,
   "source": {
    "author": null,
@@ -23,17 +15,18 @@
    "salesDate": "2027年01月25日",
    "title": "〔予約〕光が死んだ夏 3 特装版/額賀澪/モクモクれん"
   },
-  "status": "published"
+  "status": "excluded"
  },
  "9784065460580": {
   "ai": {
-   "author": "ぴ−ちぴつと",
+   "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Special Edition",
    "publisher": "講談社",
-   "summary": "This is the special edition release of the fifth volume of Shugo Chara! Jewel Joker. The volume is published under the Premium KC imprint.",
-   "title_en": "Shugo Chara! Jewel Joker 5 Special Edition",
-   "title_ja": "特装版 しゅごキャラ! ジュエルジョ 5"
+   "summary": "This is the special edition of Shugo Chara! Jewel Joker volume 5, published by Kodansha under the Premium KC imprint.",
+   "title_en": "Shugo Chara! Jewel Joker Special Edition 5",
+   "title_ja": ""
   },
   "first_seen": "2026-12-01",
   "retried": true,
@@ -55,12 +48,15 @@
   "ai": {
    "author": "あなしん",
    "bonus_items": [
-    "Booklet"
+    "booklet"
+   ],
+   "bonus_ja": [
+    "小冊子"
    ],
    "edition_type": "Special Edition",
    "publisher": "講談社",
-   "summary": "This is a special edition of the ninth manga volume of Unmei no Hito ni Deau Hanashi. It includes a bonus booklet.",
-   "title_en": "Unmei no Hito ni Deau Hanashi (9) Special Edition with Booklet",
+   "summary": "This special edition volume includes a booklet.",
+   "title_en": "Unmei no Hito ni Deau Hanashi Volume 9 Special Edition",
    "title_ja": "運命の人に出会う話（9）小冊子付き特装版"
   },
   "first_seen": "2026-12-01",
@@ -81,11 +77,12 @@
  },
  "9784065460788": {
   "ai": {
-   "author": "リカチ",
+   "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Special Edition",
    "publisher": "講談社",
-   "summary": "This is the special edition of Hoshifuru Oukoku no Nina Volume 20 published by Kodansha under the Premium KC series.",
+   "summary": "This is the special edition of Hoshifuru Oukoku no Nina Volume 20.",
    "title_en": "Hoshifuru Oukoku no Nina Volume 20 Special Edition",
    "title_ja": "特装版 星降る王国のニナ 20"
   },
@@ -109,13 +106,15 @@
   "ai": {
    "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Special Edition",
    "publisher": "講談社",
-   "summary": "This is the special edition of Nami Uraraka ni, Meoto Biyori volume 13.",
+   "summary": "This is the special edition of Nami Uraraka ni, Meoto Biyori Volume 13.",
    "title_en": "Nami Uraraka ni, Meoto Biyori Vol. 13 Special Edition",
    "title_ja": "特装版 波うららかに、めおと日和 13"
   },
   "first_seen": "2026-12-01",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -134,13 +133,15 @@
   "ai": {
    "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Limited Edition",
    "publisher": "講談社",
-   "summary": "This is the first limited edition release of Karisuma no Otomodachi.",
-   "title_en": "Karisuma no Otomodachi First Limited Edition",
+   "summary": "This is a limited edition release of the manga titled Karisuma no Otomodachi.",
+   "title_en": "Karisuma no Otomodachi Limited Edition",
    "title_ja": "カリスマのおともだち 初回限定版"
   },
   "first_seen": "2026-12-01",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -177,15 +178,21 @@
    "bonus_items": [
     "6 Yuto Suzuki newly drawn illustration acrylic figures",
     "6 Yuto Suzuki newly drawn illustration clear stickers",
-    "31 glitter holo-processed comic cover illustration cards"
+    "31 sparkling holo-processed comic cover illustration cards"
+   ],
+   "bonus_ja": [
+    "鈴木祐斗描き下ろしイラストアクリルフィギュア6体",
+    "鈴木祐斗描き下ろしイラストクリアステッカー6枚",
+    "キラキラホロ加工入りコミックカバーイラストカード31枚"
    ],
    "edition_type": "Bundle Edition",
    "publisher": "",
-   "summary": "This bundle edition of SAKAMOTO DAYS Volume 31 includes six acrylic figures, six clear stickers featuring newly drawn illustrations by Yuto Suzuki, and thirty-one glitter holo-processed comic cover illustration cards.",
-   "title_en": "SAKAMOTO DAYS Volume 31 Bundle Edition with Yuto Suzuki Newly Drawn Illustration Goods",
-   "title_ja": "SAKAMOTO DAYS サカモトデイズ ３１巻 鈴木祐斗描き下ろしイラストグッズ付き同梱版"
+   "summary": "This bundle edition includes volume 31 of SAKAMOTO DAYS along with six newly drawn illustration acrylic figures, six clear stickers, and thirty-one sparkling holo-processed comic cover illustration cards.",
+   "title_en": "SAKAMOTO DAYS Volume 31 Bundle Edition with Newly Drawn Illustration Goods",
+   "title_ja": "SAKAMOTO DAYS 31巻 鈴木祐斗描き下ろしイラストグッズ付き同梱版"
   },
   "first_seen": "2026-12-01",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -206,11 +213,14 @@
    "bonus_items": [
     "Postcard book"
    ],
+   "bonus_ja": [
+    "ポストカードブック付き"
+   ],
    "edition_type": "Special Edition",
-   "publisher": "サンデーGXコミックス",
-   "summary": "This special edition of the twenty-third manga volume comes with a bonus postcard book.",
-   "title_en": "Kusuriya no Hitorigoto: Maomao no Koukyuu Nazotoki Techou 23 Special Edition",
-   "title_ja": "薬屋のひとりごと〜猫猫の後宮謎解き手帳〜 23 【特装版】 ポストカードブック付き"
+   "publisher": "",
+   "summary": "This special edition includes volume 23 of Kusuriya no Hitorigoto: Maomao no Koukyuu Nazotoki Techou bundled with a postcard book.",
+   "title_en": "Kusuriya no Hitorigoto: Maomao no Koukyuu Nazotoki Techou 23 Special Edition with Postcard Book",
+   "title_ja": "薬屋のひとりごと〜猫猫の後宮謎解き手帳〜 23 特装版 ポストカードブック付き"
   },
   "first_seen": "2026-12-01",
   "retried": true,
@@ -232,13 +242,15 @@
   "ai": {
    "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Special Edition",
    "publisher": "秋田書店",
-   "summary": "This is the special edition of Gojira Galaxy Odyssey volume 4.",
-   "title_en": "Gojira Galaxy Odyssey Special Edition 4",
+   "summary": "This is the special edition of Godzilla Galaxy Odyssey volume 4.",
+   "title_en": "Godzilla Galaxy Odyssey Special Edition 4",
    "title_ja": "特装版 ゴジラ ギャラクシーオデッセ 4"
   },
   "first_seen": "2026-12-01",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -257,13 +269,15 @@
   "ai": {
    "author": "",
    "bonus_items": [],
+   "bonus_ja": [],
    "edition_type": "Special Edition",
    "publisher": "スクウェア・エニックス",
-   "summary": "This is the special edition of Yokai Gakko no Sensei Hajimemashita! Volume 22.",
-   "title_en": "Yokai Gakko no Sensei Hajimemashita! Special Edition 22",
+   "summary": "This is the special edition of Youkai Gakkou no Sensei Hajimemashita! Volume 22.",
+   "title_en": "Youkai Gakkou no Sensei Hajimemashita! Special Edition Volume 22",
    "title_ja": "特装版 妖怪学校の先生はじめました 22"
   },
   "first_seen": "2026-12-01",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -284,10 +298,13 @@
    "bonus_items": [
     "Newly drawn acrylic glitter shikishi"
    ],
+   "bonus_ja": [
+    "描き下ろしアクリルラメ色紙"
+   ],
    "edition_type": "Limited Edition",
-   "publisher": "コミックELMO",
-   "summary": "The seventeenth volume of this manga series comes in a limited edition. It includes a bonus acrylic glitter shikishi featuring a new illustration.",
-   "title_en": "Kumicho Musume to Sewagakari 17 Limited Edition",
+   "publisher": "",
+   "summary": "This limited edition manga volume includes a newly drawn acrylic glitter shikishi bonus item.",
+   "title_en": "Kumicho Musume to Sewagakari Volume 17 Limited Edition with Newly Drawn Acrylic Glitter Shikishi",
    "title_ja": "組長娘と世話係 17 【限定版】 描き下ろしアクリルラメ色紙付き"
   },
   "first_seen": "2026-12-01",
