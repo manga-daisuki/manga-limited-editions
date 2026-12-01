@@ -1,0 +1,94 @@
+"""毎日の自動処理: 収集 → AIで選別・英語化 → AIで検品 → サイト生成。
+
+使い方:
+  python -m src.main            本番（APIキーが必要）
+  python -m src.main --dry-run  キーなしでサンプルデータを使って流れを確認
+"""
+import datetime as dt
+import os
+import sys
+
+from . import ai as ai_mod
+from . import build, fetch
+from .common import ITEMS_FILE, ROOT, STATS_FILE, load_config, load_json, save_json
+
+KEEP = ("title", "author", "publisherName", "isbn", "itemCaption",
+        "salesDate", "itemPrice", "itemUrl", "availability")
+
+
+def main() -> int:
+    dry = "--dry-run" in sys.argv
+    cfg = load_config()
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()  # 日本時間
+    items = load_json(ITEMS_FILE, {})
+    stat = {"date": today.isoformat(), "fetched": 0, "new": 0, "published": 0,
+            "excluded": 0, "rejected": 0, "errors": 0, "note": ""}
+
+    fetched = []
+    if dry:
+        fetched = load_json(ROOT / "tests" / "fixtures" / "sample_items.json", [])
+        for it in fetched:
+            it["id"] = fetch.item_id(it)
+        ai = ai_mod.FakeAi()
+    else:
+        missing = [k for k in ("RAKUTEN_APP_ID", "RAKUTEN_ACCESS_KEY", "ANTHROPIC_API_KEY")
+                   if not os.environ.get(k)]
+        if missing:
+            stat["note"] = "missing secrets: " + ", ".join(missing)
+            print("::warning::" + stat["note"] + " — 収集とAI処理を飛ばし、サイトだけ再生成します")
+            ai = None
+        else:
+            ai = ai_mod.Ai(cfg["ai"]["model"])
+            try:
+                fetched = fetch.fetch_all(cfg)
+            except Exception as ex:  # 取得に失敗しても、既存データでサイトは更新する
+                stat["errors"] += 1
+                stat["note"] = f"fetch failed: {ex}"
+                print("::error::" + stat["note"])
+    stat["fetched"] = len(fetched)
+
+    budget = cfg["ai"]["max_new_items_per_run"]
+    for it in fetched:
+        src = {k: it.get(k) for k in KEEP}
+        known = items.get(it["id"])
+        if known:
+            # 発売日や価格の変更は元データで上書きする（AIは通さない）
+            known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability")})
+            continue
+        if not fetch.in_window(it, cfg, today) or budget <= 0 or ai is None:
+            continue
+        budget -= 1
+        stat["new"] += 1
+        try:
+            draft = ai_mod.clean_draft(ai.write(src))
+            entry = {"source": src, "first_seen": today.isoformat()}
+            if not draft["include"]:
+                entry.update(status="excluded", reason=draft["exclude_reason"])
+                stat["excluded"] += 1
+            else:
+                check = ai.verify(src, draft)
+                if check.get("ok") is True:
+                    draft.pop("include")
+                    entry.update(status="published", ai=draft)
+                    stat["published"] += 1
+                else:
+                    entry.update(status="rejected", reason="; ".join(map(str, check.get("issues", [])))[:300])
+                    stat["rejected"] += 1
+            items[it["id"]] = entry
+        except Exception as ex:  # この商品は記録せず、翌日もう一度試す
+            stat["errors"] += 1
+            print(f"::warning::item {it['id']} skipped: {ex}")
+
+    live = build.build(cfg, items, today)
+    stat["live"] = live
+    if not dry:
+        save_json(ITEMS_FILE, items)
+        stats = load_json(STATS_FILE, [])
+        stats.append(stat)
+        save_json(STATS_FILE, stats[-400:])
+    print(stat)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
