@@ -31,6 +31,204 @@
   },
   "status": "published"
  },
+ "4534530165275": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニー・ミュージック",
+   "summary": "This is the complete production limited edition Blu-ray for the anime series \"Grow Up Show ~Himawari no Circus Dan~\" Vol. 4, featuring a story set in 1950s Japan about a struggling circus troupe and a talented young girl.",
+   "title_en": "Grow Up Show ~Himawari no Circus Dan~ Vol. 4 Complete Production Limited Edition (First Limited Edition) [Blu-ray]",
+   "title_ja": "グロウアップショウ 〜ひまわりのサーカス団〜 VOL.4《完全生産限定版》"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/esdigital_11046105",
+   "isbn": "4534530165275",
+   "itemCaption": "■納期:発売日以降お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2026/12/23<br>■販売元:ソニー・ミュージック<br><br>■説明:シリーズ解説 「冴えカノ」スタッフが再タッグ！最強布陣による注目のアニメ！／夢追う少女たちの唯一無二のサーカスショウ、開演！  『グロウアップショウ 〜ひまわりのサーカス団〜』 サーカスが娯楽の中心だった昭和30年代。貧乏弱小の「ひまわりサーカス」に、天才サーカス少女・鶴巻瑞佳が加入？！ 夢を追う少女たちの唯一無二のサーカスショウが始まる！    完全生産限定版／94分／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/07/07",
+   "itemPrice": 12441,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11046105.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2026年12月23日",
+   "title": "グロウアップショウ 〜ひまわりのサーカス団〜 VOL.4《完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
+ "4534530165794": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD",
+    "Newly drawn LP-size jacket"
+   ],
+   "bonus_ja": [
+    "CD",
+    "描き下ろしLPサイズジャケット"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This is the complete production limited edition of the first volume of the TV anime Seitokai ni mo Ana wa Aru! on Blu-ray. It includes a bonus CD and a newly drawn LP-size jacket.",
+   "title_en": "Seitokai ni mo Ana wa Aru! 1 Blu-ray (Complete Production Limited Edition)",
+   "title_ja": "生徒会にも穴はある!1(Blu-ray) (完全生産限定版)"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/felista_anzx-18534",
+   "isbn": "4534530165794",
+   "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2026年12月23日 発売",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18534.html",
+   "kind": "bluray",
+   "publisherName": "ソニーミュージック",
+   "salesDate": "2026年12月23日",
+   "title": "BD/TVアニメ/生徒会にも穴はある!1(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "status": "published"
+ },
+ "4534530165817": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD",
+    "Illustrated LP-Size Jacket"
+   ],
+   "bonus_ja": [
+    "Blu-ray+CD",
+    "描き下ろしLPサイズジャケット"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This is a completely limited production edition Blu-ray of the TV anime Seitokai ni mo Ana wa Aru! Volume 2. It includes a bonus CD and an illustrated LP-size jacket.",
+   "title_en": "Seitokai ni mo Ana wa Aru! 2 (Blu-ray) (Blu-ray+CD) (Illustrated LP-Size Jacket) (Completely Limited Production Edition)",
+   "title_ja": "BD/TVアニメ/生徒会にも穴はある!2(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530165817",
+   "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年1月27日 発売",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18539.html",
+   "kind": "bluray",
+   "publisherName": "ソニーミュージック",
+   "salesDate": "2027年01月27日",
+   "title": "BD/TVアニメ/生徒会にも穴はある!2(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "status": "published"
+ },
+ "4534530165831": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD",
+    "Newly drawn LP-size jacket"
+   ],
+   "bonus_ja": [
+    "CD",
+    "描き下ろしLPサイズジャケット"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This is the complete production limited edition of the third volume of the TV anime Seitokai ni mo Ana wa Aru! on Blu-ray. It includes a CD and a newly drawn LP-size jacket.",
+   "title_en": "Seitokai ni mo Ana wa Aru! Vol. 3 (Blu-ray) Complete Production Limited Edition",
+   "title_ja": "生徒会にも穴はある! 3 (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530165831",
+   "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年2月24日 発売",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18544.html",
+   "kind": "bluray",
+   "publisherName": "ソニーミュージック",
+   "salesDate": "2027年02月24日",
+   "title": "BD/TVアニメ/生徒会にも穴はある!3(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "status": "published"
+ },
+ "4534530165855": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD",
+    "Newly Illustrated LP-Size Jacket"
+   ],
+   "bonus_ja": [
+    "CD",
+    "描き下ろしLPサイズジャケット"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This complete production limited edition Blu-ray of the TV anime Seitokai ni mo Ana wa Aru! Volume 4 includes a bonus CD and a newly illustrated LP-size jacket.",
+   "title_en": "Seitokai ni mo Ana wa Aru! Vol. 4 (Blu-ray) (Blu-ray + CD) (Newly Illustrated LP-Size Jacket) (Complete Production Limited Edition)",
+   "title_ja": "生徒会にも穴はある!4(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530165855",
+   "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年3月31日 発売",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18549.html",
+   "kind": "bluray",
+   "publisherName": "ソニーミュージック",
+   "salesDate": "2027年03月31日",
+   "title": "BD/TVアニメ/生徒会にも穴はある!4(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "status": "published"
+ },
+ "4534530165879": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD",
+    "Illustrated LP-Size Jacket"
+   ],
+   "bonus_ja": [
+    "CD",
+    "描き下ろしLPサイズジャケット"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニーミュージック",
+   "summary": "This complete production limited edition Blu-ray includes a CD and an illustrated LP-size jacket.",
+   "title_en": "Seitokai ni mo Ana wa Aru! Vol. 5 (Blu-ray+CD) (Illustrated LP-Size Jacket) (Complete Production Limited Edition)",
+   "title_ja": "生徒会にも穴はある! 5 (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530165879",
+   "itemCaption": "【送料無料】2027年4月28日発売 TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年4月28日 発売",
+   "itemPrice": 6622,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/anzx-18554.html",
+   "kind": "bluray",
+   "publisherName": "ソニーミュージック",
+   "salesDate": "2027年04月28日",
+   "title": "▼BD/TVアニメ/生徒会にも穴はある!5(Blu-ray) (Blu-ray+CD) (描き下ろしLPサイズジャケット) (完全生産限定版)"
+  },
+  "status": "published"
+ },
  "4534530166203": {
   "ai": {
    "author": "",
@@ -98,6 +296,94 @@
    "publisherName": null,
    "salesDate": "2026年12月23日",
    "title": "マジカル★エクスプローラー 第1巻《リュディ添い寝スペシャルBOX付完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
+ "4534530166500": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This is the complete production limited edition Blu-ray for the original TV anime series directed by Kazuhiro Takamura, featuring mecha and beautiful girls.",
+   "title_en": "Vertex Force 1 Complete Production Limited Edition (First Press Limited)",
+   "title_ja": "バーテックスフォース 1《完全生産限定版》"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530166500",
+   "itemCaption": "■納期:発売日以降お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2026/12/23<br>■販売元:ソニー・ミュージック<br><br>■説明:シリーズ解説 メカと美少女の無限の可能性！／高村和宏監督による完全新作オリジナルTVアニメ、始動！  『バーテックスフォース』 オキナワの北部に住む中学生・東道明は、姉の晴香、カフェを営む母親の3人で平穏な日常を送っていた。だが、この家族にはある秘密があった。晴香は父からエンジンと呼ばれる力を受け継いでおり、他人にその力を隠して生活していたのだ。一方、明は父の力を継いでおらず、自らの弱さにコンプレックスを抱いていた。そんな中、パワーダウンと呼ばれる世界中のネットワークが麻痺する現象が起こる。不便さを感じながら日常を送っていた明たちだったが、突如晴香の額が赤く光る。それは、かつてEDVAが地球に迫ったとき、父の身に起きたのと同じ現象だ....<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
+   "itemPrice": 13244,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054955.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2026年12月23日",
+   "title": "バーテックスフォース 1《完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
+ "4534530166517": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニー・ミュージック",
+   "summary": "This is the limited production edition of Vertex Force Volume 2 on Blu-ray.",
+   "title_en": "Vertex Force 2 Limited Edition",
+   "title_ja": "バーテックスフォース 2《完全生産限定版》"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530166517",
+   "itemCaption": "■納期:発売日お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/01/27<br>■締切日:2026/12/09<br>■販売元:ソニー・ミュージック<br><br>■説明:完全生産限定版／72分／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
+   "itemPrice": 13244,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054956.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年01月27日",
+   "title": "バーテックスフォース 2《完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
+ "4534530166685": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "Yukine co-sleeping special BOX"
+   ],
+   "bonus_ja": [
+    "雪音添い寝スペシャルBOX"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニー・ミュージック",
+   "summary": "This is the limited edition Blu-ray of Magical Explorer Volume 2. It includes a Yukine co-sleeping special BOX.",
+   "title_en": "Magical Explorer Vol. 2 Yukine Co-Sleeping Special BOX Limited Edition",
+   "title_ja": "マジカル★エクスプローラー 第2巻《雪音添い寝スペシャルBOX付完全生産限定版》"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/esdigital_11054953",
+   "isbn": "4534530166685",
+   "itemCaption": "■納期:発売日以降お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/01/27<br>■販売元:ソニー・ミュージック<br><br>■説明:雪音添い寝スペシャルBOX付完全生産限定版／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
+   "itemPrice": 16830,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054953.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年01月27日",
+   "title": "マジカル★エクスプローラー 第2巻《雪音添い寝スペシャルBOX付完全生産限定版》 (初回限定) 【Blu-ray】"
   },
   "status": "published"
  },
@@ -229,6 +515,34 @@
   },
   "status": "published"
  },
+ "4534530167125": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "ソニー・ミュージック",
+   "summary": "This is a completely limited edition Blu-ray disc box for the anime series Kaze o Tsugu Mono, featuring a total runtime of 300 minutes.",
+   "title_en": "Kaze o Tsugu Mono Blu-ray Disc BOX [Completely Limited Edition]",
+   "title_ja": "風を継ぐもの Blu-ray Disc BOX《完全生産限定版》"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530167125",
+   "itemCaption": "■納期:発売日お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/05/26<br>■締切日:2027/04/07<br>■販売元:ソニー・ミュージック<br><br>■説明:完全生産限定版／300分／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/11/17",
+   "itemPrice": 28985,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11059168.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年05月26日",
+   "title": "風を継ぐもの Blu-ray Disc BOX《完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
  "4534530167170": {
   "ai": {
    "author": "",
@@ -263,7 +577,8 @@
  },
  "4540774248735": {
   "first_seen": "2026-12-01",
-  "reason": "The draft contains 'edition_type': 'Limited Edition', which is not supported by the source (the source only specifies 'アニメ盤' / Anime Edition).",
+  "reason": "The draft contains an unsupported edition_type: 'Limited Edition' (source only specifies 'アニメ盤' / Anime Edition).",
+  "retried": true,
   "source": {
    "author": null,
    "availability": "preorder",
@@ -480,6 +795,109 @@
    "title": "〔予約〕光が死んだ夏 3 特装版/額賀澪/モクモクれん"
   },
   "status": "excluded"
+ },
+ "9784040900193": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "KADOKAWA Game Linkage",
+   "summary": "An official setting materials collection for the game SILENT HILL f.",
+   "title_en": "SILENT HILL f Official Setting Materials Collection",
+   "title_ja": "SILENT HILL f公式設定資料集"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "ゲーム設定資料集全般",
+   "image": "https://item-shopping.c.yimg.jp/i/j/boox_bk-4040900197",
+   "isbn": "9784040900193",
+   "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:KADOKAWA Game Linkage<br>発売日:2026年12月07日<br>キーワード:SILENTHILLf公式設定資料集 さいれんとひるえふこうしきせつていしりようしゆうＳ サイレントヒルエフコウシキセツテイシリヨウシユウＳ",
+   "itemPrice": 4180,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4040900197.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2026年12月07日",
+   "title": "〔予約〕SILENT HILL f公式設定資料集/ゲーム"
+  },
+  "status": "published"
+ },
+ "9784040900216": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "",
+   "summary": "This is an official setting art collection book for PRAGMATA, edited by Famitsu.",
+   "title_en": "The Art of PRAGMATA Pragmata Official Setting Art Book -Lunar Echoes-",
+   "title_ja": "The Art of PRAGMATAプラグマタ公式設定画集-Lunar Echoes-"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "原画、設定資料集",
+   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_neobk-3271372",
+   "isbn": "9784040900216",
+   "itemCaption": "【送料無料】2026/12発売 ファミ通/責任編集/The Art of PRAGMATAプラグマタ公式設定画集-Lunar Echoes-、メディア：BOOK、発売日：2026/12、重量：1200g、商品コード：NEOBK-3271372、JANコード/ISBNコード：9784040900216",
+   "itemPrice": 5500,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3271372.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2026年12月02日",
+   "title": "【送料無料】[本/雑誌]/The Art of PRAGMATAプラグマタ公式設定画集-Lunar Echoes-/ファミ通/責任編集"
+  },
+  "status": "published"
+ },
+ "9784041180211": {
+  "first_seen": "2026-12-01",
+  "reason": "Title romanization is incorrect ('Tsugumono' instead of 'Mamahaha').",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "趣味の本全般",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784041180211",
+   "isbn": "9784041180211",
+   "itemCaption": "著者：たかやKi/紙城境介<br>出版社：ＫＡＤＯＫＡＷＡ",
+   "itemPrice": 4950,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784041180211.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2026年12月25日",
+   "title": "継母の連れ子が元カノだった　Ａｒｔ　Ｗｏｒｋｓ　たかやＫｉ画集"
+  },
+  "status": "rejected"
+ },
+ "9784049169805": {
+  "ai": {
+   "author": "raemz",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "",
+   "summary": "An art book featuring illustrations by raemz titled Amour.",
+   "title_en": "raemz Art Book Amour",
+   "title_ja": "raemz画集 Amour"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "原画、設定資料集",
+   "image": null,
+   "isbn": "9784049169805",
+   "itemCaption": "2026/12発売 raemz/raemz画集 Amour、メディア：BOOK、発売日：2026/12、重量：1200g、商品コード：NEOBK-3199289、JANコード/ISBNコード：9784049169805",
+   "itemPrice": 4400,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3199289.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2026年12月10日",
+   "title": "[本/雑誌]/raemz画集 Amour/raemz(単行本・ムック)"
+  },
+  "status": "published"
  },
  "9784065460580": {
   "ai": {
@@ -822,6 +1240,34 @@
   },
   "status": "published"
  },
+ "9784768332931": {
+  "ai": {
+   "author": "佐藤さと",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "玄光社",
+   "summary": "This art book features illustrations by Sato Sato. It is published by Genkosha.",
+   "title_en": "Sato Sato Art Book LO$ER",
+   "title_ja": "佐藤さと画集 LO$ER"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "芸術関連の本全般",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784768332931",
+   "isbn": "9784768332931",
+   "itemCaption": "著者：佐藤さと<br>出版社：玄光社",
+   "itemPrice": 2970,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784768332931.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年03月09日",
+   "title": "佐藤さと画集　LO$ER"
+  },
+  "status": "published"
+ },
  "9784775323076": {
   "ai": {
    "author": "",
@@ -938,6 +1384,34 @@
   },
   "status": "published"
  },
+ "9784825102545": {
+  "ai": {
+   "author": "百合姫編集部",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "一迅社",
+   "summary": "This is an official setting collection for the TV anime \"Kimi ga Shinu Made Koi o Shitai\", edited by the Yurihime Editorial Department.",
+   "title_en": "TV Anime \"Kimi ga Shinu Made Koi o Shitai\" Official Setting Collection",
+   "title_ja": "TVアニメ『きみが死ぬまで恋をしたい』公式設定資料集"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "芸術関連の本全般",
+   "image": null,
+   "isbn": "9784825102545",
+   "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>編:百合姫編集部<br>出版社:一迅社<br>発売日:2026年12月25日<br>キーワード:TVアニメ『きみが死ぬまで恋をしたい』公式設定資料集百合姫編集部 ＴＶあにめ「きみがしぬまでこいをしたい」こうしきせ ＴＶアニメ「キミガシヌマデコイヲシタイ」コウシキセ",
+   "itemPrice": 2970,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/bookfan/bk-4825102549.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2026年12月25日",
+   "title": "〔予約〕TVアニメ『きみが死ぬまで恋をしたい』公式設定資料集/百合姫編集部"
+  },
+  "status": "published"
+ },
  "9784825102743": {
   "first_seen": "2026-12-01",
   "reason": "This is a light novel rather than a manga volume.",
@@ -954,5 +1428,33 @@
    "title": "〔予約〕敵国に嫁いで孤立無援ですが、どうやら私は最強種の魔女らしいですよ?4 小冊子付特装版/十夜セレン"
   },
   "status": "excluded"
+ },
+ "9784991487835": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Art Book",
+   "publisher": "サイピク",
+   "summary": "This is an original drawing collection for the TV anime \"Hikaru ga Shinda Natsu\".",
+   "title_en": "TV Anime \"Hikaru ga Shinda Natsu\" Gengashu",
+   "title_ja": "TVアニメ「光が死んだ夏」原画集"
+  },
+  "first_seen": "2026-12-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "芸術関連の本全般",
+   "image": null,
+   "isbn": "9784991487835",
+   "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:サイピク<br>発売日:2027年02月17日<br>キーワード:TVアニメ「光が死んだ夏」原画集 てれびあにめひかるがしんだなつげんがしゅう テレビアニメヒカルガシンダナツゲンガシュウ",
+   "itemPrice": 4400,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4991487838.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "〔予約〕TVアニメ「光が死んだ夏」原画集"
+  },
+  "status": "published"
  }
 }
