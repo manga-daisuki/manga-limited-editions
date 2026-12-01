@@ -36,7 +36,7 @@ def main() -> int:
         ai = ai_mod.FakeAi()
     else:
         missing = [k for k in ("RAKUTEN_APP_ID", "RAKUTEN_ACCESS_KEY") if not os.environ.get(k)]
-        ai = ai_mod.Ai(cfg["ai"]["models"]) if os.environ.get("GITHUB_TOKEN") else None
+        ai = ai_mod.Ai(cfg["ai"]["models"]) if os.environ.get("GEMINI_API_KEY") else None
         if missing:
             stat["note"] = "missing secrets: " + ", ".join(missing)
             print("::warning::" + stat["note"] + " — 収集を飛ばし、サイトだけ再生成します")
@@ -48,7 +48,7 @@ def main() -> int:
                     print(f"::error::AI test failed: {ex}")
             ai = None
         elif ai is None:
-            stat["note"] = "GITHUB_TOKEN missing"
+            stat["note"] = "missing secret: GEMINI_API_KEY"
             print("::error::" + stat["note"])
         else:
             try:
