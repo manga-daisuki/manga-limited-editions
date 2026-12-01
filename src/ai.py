@@ -13,15 +13,22 @@ import requests
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 
-WRITER_SYSTEM = """You prepare listings for an English-language site that tells overseas manga collectors about Japan-only special and limited editions.
+WRITER_SYSTEM = """You prepare listings for a site that tells collectors about Japanese special and limited editions of manga and anime products.
 
-You receive one product record from a Japanese bookstore API. Use ONLY the information in that record. Never add facts from your own knowledge about the series, its plot, its popularity, or the bonus items.
+You receive one product record from a Japanese store API. Use ONLY the information in that record. Never add facts from your own knowledge about the work, its plot, its popularity, or the bonus items.
+
+The record's "kind" field says which store search found it: "manga", "bluray", "cd" or "artbook".
 
 Return a single JSON object and nothing else, with these keys:
-- "include": true only if this is a manga volume sold as a special, limited or bundled edition. false for regular editions, novels, magazines, art-free reprints, or anything aimed at adults only (18+).
+- "include": true only if the record matches its kind:
+  - manga: a manga volume sold as a special, limited or bundled edition.
+  - bluray: an anime Blu-ray or DVD sold as a limited edition (for example 初回限定版, 完全生産限定版, 初回生産限定版).
+  - cd: a music CD that the record itself says is an anime opening, ending, theme or insert song, or an anime soundtrack, sold as a limited edition (for example 初回限定盤, 期間生産限定盤, アニメ盤).
+  - artbook: an art book, illustration collection or setting/production material book that the record itself ties to a manga, anime or game work or to a manga artist or illustrator.
+  false for regular editions, novels, magazines, live-action titles, music with no anime tie-in stated in the record, fine-art or photo books, used items, or anything aimed at adults only (18+).
 - "exclude_reason": short reason when include is false, else "".
-- "title_en": the product title for English readers. Romanize the Japanese title (Hepburn). Keep the volume number. Translate edition words (e.g. "Special Edition", "Limited Edition").
-- "edition_type": one of "Special Edition", "Limited Edition", "Bundle Edition".
+- "title_en": the product title for English readers. Romanize the Japanese title (Hepburn). Keep the volume number and, for a CD, the artist name. Translate edition words (e.g. "Special Edition", "Limited Edition").
+- "edition_type": one of "Special Edition", "Limited Edition", "Bundle Edition", "Art Book" (use "Art Book" only for kind artbook).
 - "bonus_items": list of bonus items explicitly named in the record, in English. Empty list if none are named.
 - "summary": 1-2 plain sentences (max 45 words) describing what this edition is, based only on the record. Do not mention price or release date. No hype words.
 - "title_ja": the Japanese work title with volume number and edition name, copied from the record but with store phrases removed (for example remove 〔予約〕, 【送料無料】, [本/雑誌], shop names, author credits).
@@ -155,7 +162,7 @@ def clean_draft(d: dict) -> dict:
     if not title or not summary:
         raise ValueError("title_en or summary missing")
     edition = d.get("edition_type")
-    if edition not in ("Special Edition", "Limited Edition", "Bundle Edition"):
+    if edition not in ("Special Edition", "Limited Edition", "Bundle Edition", "Art Book"):
         edition = "Special Edition"
     bonus = [str(b).strip()[:120] for b in (d.get("bonus_items") or []) if str(b).strip()][:8]
     extra = {k: str(d.get(k) or "").strip()[:160] for k in ("title_ja", "author", "publisher")}

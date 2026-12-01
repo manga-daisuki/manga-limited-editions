@@ -16,7 +16,7 @@ SAMPLE = {"title": "サンプル漫画（3）特装版", "author": "見本 太�
           "isbn": "9780000000019", "itemCaption": "アクリルスタンド付き特装版。",
           "salesDate": "2099年01月15日", "itemPrice": 2420}
 
-KEEP = ("title", "author", "publisherName", "isbn", "itemCaption",
+KEEP = ("kind", "title", "author", "publisherName", "isbn", "itemCaption",
         "salesDate", "itemPrice", "itemUrl", "availability", "category", "image")
 
 
@@ -62,6 +62,7 @@ def main() -> int:
     budget = cfg["ai"]["max_new_items_per_run"]
     for it in fetched:
         src = {k: it.get(k) for k in KEEP}
+        src["kind"] = src["kind"] or "manga"
         known = items.get(it["id"])
         if known:
             # 発売日や価格の変更は元データで上書きする（AIは通さない）

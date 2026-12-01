@@ -1,4 +1,4 @@
-"""Yahoo!ショッピング商品検索API（公式・v3）から、予約受付中の特装版・限定版を取得する。"""
+"""Yahoo!ショッピング商品検索API（公式・v3）から、予約受付中の限定版（漫画・アニメBlu-ray・主題歌CD・画集）を取得する。"""
 import datetime as dt
 import hashlib
 import os
@@ -8,7 +8,6 @@ import time
 import requests
 
 ENDPOINT = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch"
-COMIC_WORDS = ("コミック", "漫画", "マンガ")
 
 
 def parse_sales_date(text: str):
@@ -47,10 +46,10 @@ def _release(hit: dict) -> str:
     return m.group(0) if m else ""
 
 
-def _is_comic(hit: dict) -> bool:
+def _genre_ok(hit: dict, words: list[str]) -> bool:
     names = [(hit.get("genreCategory") or {}).get("name") or ""]
     names += [(g or {}).get("name") or "" for g in hit.get("parentGenreCategories") or []]
-    return any(w in n for n in names for w in COMIC_WORDS)
+    return any(w in n for n in names for w in words)
 
 
 def _get(params: dict) -> dict:
@@ -104,52 +103,72 @@ def _drop_placeholder_images(items: list[dict]) -> None:
 
 def fetch_all(cfg: dict) -> list[dict]:
     fc = cfg["fetch"]
-    best, shown = {}, False
-    for kw in fc["keywords"]:
-        for page in range(fc["pages_per_keyword"]):
-            data = _get({
-                "appid": os.environ["YAHOO_APP_ID"],
-                "query": f"{kw} {fc['query_suffix']}".strip(),
-                "preorder": "true",
-                "condition": "new",
-                "results": 50,
-                "image_size": 300,
-                "start": 1 + page * 50,
-            })
-            hits = data.get("hits") or []
-            if hits and not shown:  # 実際の応答の形を、実行記録で確かめられるようにする
-                shown = True
-                h = hits[0]
-                print("::notice::yahoo sample:", {k: str(h.get(k))[:80] for k in
-                      ("name", "janCode", "releaseDate", "price", "genreCategory", "inStock")},
-                      "total", data.get("totalResultsAvailable"))
-            for h in hits:
-                name = h.get("name") or ""
-                jan = re.sub(r"\D", "", str(h.get("janCode") or ""))
-                if kw not in name or not jan.startswith("978") or not _is_comic(h):
-                    continue
-                item = {
-                    "title": name,
-                    "author": None,
-                    "publisherName": (h.get("brand") or {}).get("name") or None,
-                    "isbn": jan,
-                    "itemCaption": f"{h.get('headLine') or ''} {h.get('description') or ''}".strip()[:700],
-                    "salesDate": _release(h),
-                    "itemPrice": h.get("price"),
-                    "itemUrl": h.get("url"),
-                    "availability": "preorder",
-                    "category": (h.get("genreCategory") or {}).get("name") or None,
-                    "image": (h.get("exImage") or {}).get("url") or (h.get("image") or {}).get("medium") or None,
-                }
-                item["id"] = item_id(item)
-                old = best.get(item["id"])
-                # 同じ本が複数の店から出るので、最安値の出品を1件だけ残す
-                if old is None or (item["itemPrice"] or 10**9) < (old["itemPrice"] or 10**9):
-                    best[item["id"]] = item
-            time.sleep(1.2)
-            if len(hits) < 50:
-                break
-    items = list(best.values())
+    best: dict[str, dict] = {}
+    for g in fc["groups"]:
+        kind, words, prefix = g["kind"], g["genre_words"], g.get("jan_prefix") or ""
+        seen = kept = 0
+        shown = False
+        for kw in g["keywords"]:
+            for page in range(g.get("pages", fc["pages_per_keyword"])):
+                data = _get({
+                    "appid": os.environ["YAHOO_APP_ID"],
+                    "query": f"{kw} {g.get('suffix') or ''}".strip(),
+                    "preorder": "true",
+                    "condition": "new",
+                    "results": 50,
+                    "image_size": 300,
+                    "start": 1 + page * 50,
+                })
+                hits = data.get("hits") or []
+                seen += len(hits)
+                if hits and not shown:  # 実際の応答の形を、実行記録で確かめられるようにする
+                    shown = True
+                    h = hits[0]
+                    print(f"::notice::yahoo sample [{kind}]:", {k: str(h.get(k))[:80] for k in
+                          ("name", "janCode", "releaseDate", "price", "genreCategory")},
+                          "parents", [(p or {}).get("name") for p in h.get("parentGenreCategories") or []],
+                          "total", data.get("totalResultsAvailable"))
+                for h in hits:
+                    name = h.get("name") or ""
+                    jan = re.sub(r"\D", "", str(h.get("janCode") or ""))
+                    if kw not in name or len(jan) < 8 or not jan.startswith(prefix) or not _genre_ok(h, words):
+                        continue
+                    item = {
+                        "kind": kind,
+                        "title": name,
+                        "author": None,
+                        "publisherName": (h.get("brand") or {}).get("name") or None,
+                        "isbn": jan,
+                        "itemCaption": f"{h.get('headLine') or ''} {h.get('description') or ''}".strip()[:700],
+                        "salesDate": _release(h),
+                        "itemPrice": h.get("price"),
+                        "itemUrl": h.get("url"),
+                        "availability": "preorder",
+                        "category": (h.get("genreCategory") or {}).get("name") or None,
+                        "image": (h.get("exImage") or {}).get("url") or (h.get("image") or {}).get("medium") or None,
+                    }
+                    item["id"] = item_id(item)
+                    old = best.get(item["id"])
+                    if old is None:
+                        kept += 1
+                    else:
+                        item["kind"] = old["kind"]  # 先に見つけた種類を優先する
+                    # 同じ商品が複数の店から出るので、最安値の出品を1件だけ残す
+                    if old is None or (item["itemPrice"] or 10**9) < (old["itemPrice"] or 10**9):
+                        best[item["id"]] = item
+                time.sleep(1.2)
+                if len(hits) < 50:
+                    break
+        print(f"::notice::yahoo [{kind}]: {seen} hits, {kept} kept")
+    # 種類ごとに交互に並べ、AIの1日の処理枠が1つの種類に偏らないようにする
+    by_kind: dict[str, list[dict]] = {}
+    for it in best.values():
+        by_kind.setdefault(it["kind"], []).append(it)
+    items = []
+    while any(by_kind.values()):
+        for rows in by_kind.values():
+            if rows:
+                items.append(rows.pop(0))
     _drop_placeholder_images(items)
     return items
 

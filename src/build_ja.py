@@ -3,13 +3,38 @@ import datetime as dt
 from html import escape as e
 from urllib.parse import quote
 
-from .build import thumb
+from .build import code_label, kind_of, thumb
 from .common import SITE
 from .fetch import parse_sales_date
 
 YAHOO_CREDIT = """<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
 <span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
 <!-- End Yahoo! JAPAN Web Services Attribution Snippet -->"""
+
+# 種類ごとの表示名と、投稿文に付けるハッシュタグ（漫画は config.toml の hashtags_ja を使う）
+KIND_JA = {"manga": "漫画", "bluray": "アニメBlu-ray・DVD", "cd": "主題歌CD", "artbook": "画集・資料集"}
+TAGS = {"bluray": "#アニメ #Bluray #限定版", "cd": "#アニソン #主題歌 #初回限定盤", "artbook": "#画集 #設定資料集 #アニメ"}
+MAKER = {"manga": ("著者", "出版社"), "artbook": ("著者", "出版社"), "bluray": ("", "発売元"), "cd": ("アーティスト", "発売元")}
+# 特典でよく探される語。該当する商品があるものだけボタンにする
+BONUS_WORDS = ("アクリル", "小冊子", "ドラマCD", "Blu-ray", "缶バッジ", "描き下ろし", "ポストカード", "ぬいぐるみ")
+
+FILTER_JS = """<script>
+(function(){
+var q=document.getElementById('q'),sel={k:'',m:''};
+function run(){var t=q.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){
+var ok=(!sel.k||c.dataset.k===sel.k)&&(!sel.m||c.dataset.m===sel.m)&&(!t||c.dataset.t.indexOf(t)>=0);
+c.style.display=ok?'':'none';if(ok)n++;});
+document.getElementById('cnt').textContent=n+'件';
+document.querySelectorAll('[data-w]').forEach(function(b){b.classList.toggle('on',b.dataset.w.toLowerCase()===t);});}
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
+if('w' in b.dataset){q.value=(q.value.trim().toLowerCase()===b.dataset.w.toLowerCase())?'':b.dataset.w;}
+else{var g=b.dataset.g;sel[g]=b.dataset.v;
+document.querySelectorAll('[data-g="'+g+'"]').forEach(function(x){x.classList.toggle('on',x===b);});}
+run();});});
+q.addEventListener('input',run);
+})();
+</script>"""
 
 
 def title(it: dict) -> str:
@@ -38,11 +63,16 @@ def page(cfg: dict, head: str, body: str, path: str) -> str:
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(s['tagline_ja'])}">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(s['tagline_ja'])}">
+<meta property="og:image" content="{base}/assets/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{e(base + '/ja/' + path)}">
 <link rel="stylesheet" href="{base}/style.css">
+<link rel="icon" href="{base}/assets/icon-192.png">
 </head><body>
 <header><div class="wrap">
-<a class="brand" href="{base}/ja/">{e(s['name_ja'])}</a>
+<a class="brand" href="{base}/ja/"><img class="logo" src="{base}/assets/icon-192.png" alt="">{e(s['name_ja'])}</a>
 <p>{e(s['tagline_ja'])}</p>
 <p>※当サイトはアフィリエイト広告（PR）を利用しています。</p>
 <nav><a href="{base}/ja/">予約受付中</a><a href="{base}/">English</a></nav>
@@ -50,18 +80,46 @@ def page(cfg: dict, head: str, body: str, path: str) -> str:
 <main class="wrap">{body}</main>
 <footer><div class="wrap">
 <p>発売日・価格は販売店の情報をもとにしており、変更されることがあります。ご購入前に販売ページでご確認ください。</p>
-<p>当サイトは出版社とは関係ありません。</p>
+<p>当サイトは出版社・メーカーとは関係ありません。</p>
 <div class="ycredit">{YAHOO_CREDIT}</div>
 </div></footer>
 </body></html>
 """
 
 
+def search_text(it: dict) -> str:
+    ai = it["ai"]
+    parts = [title(it), ai.get("author"), ai.get("publisher"), KIND_JA[kind_of(it)]] + list(ai.get("bonus_ja") or [])
+    return " ".join(str(p) for p in parts if p).lower()
+
+
 def card(cfg: dict, it: dict) -> str:
     base = cfg["site"]["base_url"].rstrip("/")
-    return (f'<a class="card" href="{base}/ja/items/{e(it["id"])}.html">{thumb(it)}<div>'
+    return (f'<a class="card" data-k="{kind_of(it)}" data-m="{it["_date"][:7]}" data-t="{e(search_text(it))}" '
+            f'href="{base}/ja/items/{e(it["id"])}.html">{thumb(it)}<div>'
             f'<div class="t">{e(title(it))}</div>'
-            f'<div class="meta">発売日 {e(date_ja(it))} ・ {e(price_ja(it))}</div></div></a>')
+            f'<div class="meta"><span class="tag">{e(KIND_JA[kind_of(it)])}</span>'
+            f'発売日 {e(date_ja(it))} ・ {e(price_ja(it))}</div></div></a>')
+
+
+def filters(live: list[dict]) -> str:
+    """検索欄と、種類・発売月・特典の絞り込みボタン。該当する商品があるものだけ出す。"""
+    def chips(group: str, first: str, rows: list[tuple[str, str]]) -> str:
+        if len(rows) < 2:
+            return ""
+        btn = f'<button type="button" class="on" data-g="{group}" data-v="">{first}</button>'
+        btn += "".join(f'<button type="button" data-g="{group}" data-v="{e(v)}">{e(label)}</button>' for v, label in rows)
+        return f'<div class="chips">{btn}</div>'
+
+    kinds = [(k, name) for k, name in KIND_JA.items() if any(kind_of(i) == k for i in live)]
+    months = sorted({i["_date"][:7] for i in live})
+    month_rows = [(m, f"{int(m[:4])}年{int(m[5:])}月発売") for m in months[:6]]
+    texts = [search_text(i) for i in live]
+    words = [w for w in BONUS_WORDS if any(w.lower() in t for t in texts)]
+    word_chips = ('<div class="chips">' + "".join(
+        f'<button type="button" data-w="{e(w)}">{e(w)}</button>' for w in words) + "</div>") if words else ""
+    return ('<div class="filter"><input id="q" type="search" placeholder="作品名・特典・出版社で検索" aria-label="検索">'
+            + chips("k", "すべて", kinds) + chips("m", "全期間", month_rows) + word_chips + "</div>")
 
 
 def rakuten_link(cfg: dict, src: dict) -> str:
@@ -81,16 +139,14 @@ def item_page(cfg: dict, it: dict) -> str:
     buy = rakuten_link(cfg, src)
     other = (f'<p class="meta">ほかの販売店：<a rel="nofollow noopener" href="{e(src["itemUrl"])}">Yahoo!ショッピング</a></p>'
              if src.get("itemUrl") else "")
+    who, maker = MAKER[kind_of(it)]
+    rows = [("種類", KIND_JA[kind_of(it)]), ("発売日", date_ja(it)), ("価格", price_ja(it)),
+            (who, ai.get("author")), (maker, ai.get("publisher")), (code_label(it), src.get("isbn"))]
+    dl = "".join(f"<dt>{e(k)}</dt><dd>{e(str(v))}</dd>" for k, v in rows if k and v)
     body = f"""<h1>{e(title(it))}</h1>
 {thumb(it, 'cover')}
 {f'<h2>特典・付属品</h2><ul>{bonus}</ul>' if bonus else ''}
-<dl>
-<dt>発売日</dt><dd>{e(date_ja(it))}</dd>
-<dt>価格</dt><dd>{e(price_ja(it))}</dd>
-<dt>著者</dt><dd>{e(ai.get('author') or '-')}</dd>
-<dt>出版社</dt><dd>{e(ai.get('publisher') or '-')}</dd>
-<dt>ISBN</dt><dd>{e(src.get('isbn') or '-')}</dd>
-</dl>
+<dl>{dl}</dl>
 {f'<h2>購入・予約</h2><p class="buy">{buy}</p>' if buy else ''}
 {other}
 """
@@ -102,13 +158,14 @@ def post_text(cfg: dict, it: dict) -> str:
     bonus = it["ai"].get("bonus_ja") or []
     if bonus:
         lines.append("特典：" + "、".join(bonus))
-    lines += ["▼詳細はプロフィールのリンクから", cfg["site"]["hashtags_ja"]]
+    lines += ["▼詳細はプロフィールのリンクから", TAGS.get(kind_of(it)) or cfg["site"]["hashtags_ja"]]
     return "\n".join(lines)
 
 
 def build(cfg: dict, items: dict, today: dt.date) -> int:
     out = SITE / "ja"
     (out / "items").mkdir(parents=True, exist_ok=True)
+    base = cfg["site"]["base_url"].rstrip("/")
     live = []
     for k, v in items.items():
         iso, _ = parse_sales_date(v.get("source", {}).get("salesDate") or "")
@@ -116,9 +173,12 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
             live.append(dict(v, id=k, _date=iso))
     live.sort(key=lambda x: x["_date"])
 
-    index = (f'<p class="meta">{today.year}年{today.month}月{today.day}日更新 ・ {len(live)}件</p>'
-             "<h2>予約受付中の特装版・限定版</h2>"
-             + ("".join(card(cfg, i) for i in live) or '<p class="meta">現在、掲載中の商品はありません。</p>'))
+    index = (f'<img class="hero" src="{base}/assets/header.jpg" alt="" width="1600" height="533">'
+             f'<p class="meta">{today.year}年{today.month}月{today.day}日更新 ・ <span id="cnt">{len(live)}件</span></p>'
+             + (filters(live) if live else "")
+             + "<h2>予約受付中の限定版</h2>"
+             + ("".join(card(cfg, i) for i in live) or '<p class="meta">現在、掲載中の商品はありません。</p>')
+             + (FILTER_JS if live else ""))
     (out / "index.html").write_text(page(cfg, "", index, ""), encoding="utf-8")
     for it in live:
         (out / "items" / f"{it['id']}.html").write_text(item_page(cfg, it), encoding="utf-8")

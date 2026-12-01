@@ -3,7 +3,7 @@ import datetime as dt
 import shutil
 from html import escape as e
 
-from .common import SITE
+from .common import ROOT, SITE
 from .fetch import parse_sales_date
 
 CSS = """
@@ -37,7 +37,25 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;colo
 .post{margin:14px 0}
 .post textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .post button{margin-top:6px;padding:8px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit}
+.logo{width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-right:10px}
+.hero{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 20px}
+.filter{margin:8px 0 18px}
+.filter input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font:inherit;font-size:.9rem;padding:5px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 """
+
+KIND_EN = {"manga": "Manga", "bluray": "Anime Blu-ray/DVD", "cd": "Theme-song CD", "artbook": "Art book"}
+
+
+def kind_of(it: dict) -> str:
+    k = it["source"].get("kind")
+    return k if k in KIND_EN else "manga"
+
+
+def code_label(it: dict) -> str:
+    return "ISBN" if str(it["source"].get("isbn") or "").startswith("978") else "JAN"
 
 YAHOO_CREDIT = """<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
 <span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a></span>
@@ -69,9 +87,10 @@ def page(cfg: dict, title: str, body: str, path: str, desc: str = "") -> str:
 <link rel="canonical" href="{e(base + '/' + path)}">
 <link rel="alternate" type="application/rss+xml" title="{e(s['name'])}" href="{base}/feed.xml">
 <link rel="stylesheet" href="{base}/style.css">
+<link rel="icon" href="{base}/assets/icon-192.png">
 </head><body>
 <header><div class="wrap">
-<a class="brand" href="{base}/">{e(s['name'])}</a>
+<a class="brand" href="{base}/"><img class="logo" src="{base}/assets/icon-192.png" alt="">{e(s['name'])}</a>
 <p>{e(s['tagline'])}</p>
 <nav><a href="{base}/">Upcoming</a><a href="{base}/about.html">How to buy</a><a href="{base}/feed.xml">RSS</a><a href="{base}/ja/">日本語</a></nav>
 </div></header>
@@ -96,7 +115,7 @@ def card(cfg: dict, it: dict) -> str:
     base = cfg["site"]["base_url"].rstrip("/")
     return (f'<a class="card" href="{base}/items/{e(it["id"])}.html">{thumb(it)}<div>'
             f'<div class="t">{e(it["ai"]["title_en"])}</div>'
-            f'<div class="meta"><span class="tag">{e(it["ai"]["edition_type"])}</span>'
+            f'<div class="meta"><span class="tag">{e(KIND_EN[kind_of(it)])}</span><span class="tag">{e(it["ai"]["edition_type"])}</span>'
             f'{e(fmt_date(it))} · {e(fmt_price(it))}</div></div></a>')
 
 
@@ -112,16 +131,17 @@ def item_page(cfg: dict, it: dict) -> str:
 <p>{e(ai['summary'])}</p>
 {f'<h2>Bonus items</h2><ul>{bonus}</ul>' if bonus else ''}
 <dl>
+<dt>Type</dt><dd>{e(KIND_EN[kind_of(it)])}</dd>
 <dt>Edition</dt><dd>{e(ai['edition_type'])}</dd>
 <dt>Release date (Japan)</dt><dd>{e(fmt_date(it))}</dd>
 <dt>Price</dt><dd>{e(fmt_price(it))}</dd>
 <dt>Author</dt><dd>{e(ai.get('author') or src.get('author') or '-')}</dd>
 <dt>Publisher</dt><dd>{e(ai.get('publisher') or src.get('publisherName') or '-')}</dd>
-<dt>ISBN</dt><dd>{e(src.get('isbn') or '-')}</dd>
+<dt>{code_label(it)}</dt><dd>{e(src.get('isbn') or '-')}</dd>
 <dt>Language</dt><dd>Japanese</dd>
 </dl>
 {f'<h2>Where to buy</h2><p class="buy">{links}</p>' if links else
- f'<p class="meta">To order from overseas, search this ISBN at an import store or a proxy service. See <a href="{cfg["site"]["base_url"].rstrip("/")}/about.html">How to buy</a>.</p>'}
+ f'<p class="meta">To order from overseas, search this ISBN/JAN code at an import store or a proxy service. See <a href="{cfg["site"]["base_url"].rstrip("/")}/about.html">How to buy</a>.</p>'}
 """
     return page(cfg, ai["title_en"], body, f"items/{it['id']}.html", ai["summary"])
 
@@ -130,6 +150,8 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "items").mkdir(parents=True)
+    if (ROOT / "assets").exists():  # アイコンとヘッダー画像
+        shutil.copytree(ROOT / "assets", SITE / "assets")
     base = cfg["site"]["base_url"].rstrip("/")
 
     pub = [dict(v, id=k) for k, v in items.items() if v.get("status") == "published"]
@@ -155,7 +177,7 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
 <p>The editions listed here are sold in Japan and are in Japanese. Many sell out before release day, so pre-ordering is the safest route.</p>
 <h2>Options</h2>
 <ul>
-<li><strong>Import stores</strong> that ship worldwide and list books by ISBN.</li>
+<li><strong>Import stores</strong> that ship worldwide and list products by ISBN or JAN code.</li>
 <li><strong>Proxy buying services</strong> that order from Japanese shops for you and forward the parcel.</li>
 </ul>
 <h2>Before you order</h2>
