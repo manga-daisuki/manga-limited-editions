@@ -16,9 +16,10 @@ pages_per_keyword = 2
 keep_days_after_release = 30
 
 [ai]
-model = "claude-haiku-5-5"
-# 1回の実行でAIに処理させる新着の上限（費用の上限になる）
-max_new_items_per_run = 25
+# GitHub Models のモデルID。上から順に試し、使えたものを使う
+models = ["openai/gpt-4.1-mini", "openai/gpt-4.1"]
+# 1回の実行でAIに処理させる新着の上限（無料枠に収めるため）
+max_new_items_per_run = 20
 
 # 購入先リンク。{isbn} が商品のISBNに置き換わります。
 # アフィリエイトの審査が通ったら、ここに追加します。
