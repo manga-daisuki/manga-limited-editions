@@ -174,5 +174,16 @@
   "note": "",
   "published": 16,
   "rejected": 2
+ },
+ {
+  "date": "2026-12-01",
+  "errors": 0,
+  "excluded": 1,
+  "fetched": 90,
+  "live": 63,
+  "new": 20,
+  "note": "",
+  "published": 18,
+  "rejected": 1
  }
 ]
