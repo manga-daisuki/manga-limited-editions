@@ -5,6 +5,9 @@ name = "Japan Manga Limited Editions"
 tagline = "Release dates and bonus items for Japan-only special and limited edition manga."
 base_url = "https://manga-daisuki.github.io/manga-limited-editions"
 language = "en"
+name_ja = "漫画 特装版・限定版 予約情報"
+tagline_ja = "予約受付中の漫画の特装版・限定版を、発売日・価格・特典つきで毎日更新しています。"
+hashtags_ja = "#漫画 #特装版 #限定版"
 
 [fetch]
 # 商品名に含まれる語で検索する（Yahoo!ショッピングの予約商品が対象）
