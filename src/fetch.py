@@ -31,13 +31,21 @@ def item_id(item: dict) -> str:
     return "x" + hashlib.sha1((item.get("itemUrl") or item.get("title", "")).encode()).hexdigest()[:12]
 
 
-def _get(params: dict) -> dict:
+def _headers(cfg: dict) -> dict:
+    """楽天APIは登録したサイトからの呼び出しかを確認するので、サイトのURLを添える。"""
+    base = cfg["site"]["base_url"].rstrip("/")
+    origin = "/".join(base.split("/")[:3])
+    return {"Referer": base + "/", "Origin": origin}
+
+
+def _get(params: dict, headers: dict) -> dict:
     for attempt in range(4):
-        r = requests.get(ENDPOINT, params=params, timeout=30)
+        r = requests.get(ENDPOINT, params=params, headers=headers, timeout=30)
         if r.status_code == 429:
             time.sleep(5 * (attempt + 1))
             continue
-        r.raise_for_status()
+        if r.status_code >= 400:
+            raise RuntimeError(f"Rakuten API {r.status_code}: {r.text[:300]}")
         return r.json()
     raise RuntimeError("Rakuten API: too many requests (429)")
 
@@ -58,7 +66,7 @@ def fetch_all(cfg: dict) -> list[dict]:
                 "outOfStockFlag": 1,
                 "formatVersion": 2,
                 "format": "json",
-            })
+            }, _headers(cfg))
             rows = data.get("Items") or data.get("items") or []
             for row in rows:
                 row = row.get("Item", row)
