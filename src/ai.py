@@ -22,11 +22,14 @@ Return a single JSON object and nothing else, with these keys:
 - "title_en": the product title for English readers. Romanize the Japanese title (Hepburn). Keep the volume number. Translate edition words (e.g. "Special Edition", "Limited Edition").
 - "edition_type": one of "Special Edition", "Limited Edition", "Bundle Edition".
 - "bonus_items": list of bonus items explicitly named in the record, in English. Empty list if none are named.
-- "summary": 1-2 plain sentences (max 45 words) describing what this edition is, based only on the record. Do not mention price or release date. No hype words."""
+- "summary": 1-2 plain sentences (max 45 words) describing what this edition is, based only on the record. Do not mention price or release date. No hype words.
+- "title_ja": the Japanese work title with volume number and edition name, copied from the record but with store phrases removed (for example remove 〔予約〕, 【送料無料】, [本/雑誌], shop names, author credits).
+- "author": author name(s) exactly as written in the record, or "" if the record does not name them.
+- "publisher": publisher or imprint name exactly as written in the record, or "" if the record does not name it."""
 
 VERIFIER_SYSTEM = """You are a strict fact checker. You receive SOURCE (a product record in Japanese) and DRAFT (an English listing written from it).
 
-Fail the draft if it contains any claim that the SOURCE does not support: invented bonus items, plot or popularity statements, wrong volume number, wrong edition type, or a title that is not a romanization/translation of the source title. Romanization and translation themselves are allowed.
+Fail the draft if it contains any claim that the SOURCE does not support: invented bonus items, plot or popularity statements, wrong volume number, wrong edition type, or a title that is not a romanization/translation of the source title. Romanization and translation themselves are allowed. Also fail it if "title_ja", "author" or "publisher" contain text that does not appear in the SOURCE.
 
 Return a single JSON object and nothing else: {"ok": true or false, "issues": [short strings]}"""
 
@@ -136,5 +139,6 @@ def clean_draft(d: dict) -> dict:
     if edition not in ("Special Edition", "Limited Edition", "Bundle Edition"):
         edition = "Special Edition"
     bonus = [str(b).strip()[:120] for b in (d.get("bonus_items") or []) if str(b).strip()][:8]
+    extra = {k: str(d.get(k) or "").strip()[:160] for k in ("title_ja", "author", "publisher")}
     return {"include": True, "title_en": title[:200], "edition_type": edition,
-            "bonus_items": bonus, "summary": summary[:400]}
+            "bonus_items": bonus, "summary": summary[:400], **extra}
