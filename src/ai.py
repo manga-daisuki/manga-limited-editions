@@ -54,6 +54,7 @@ class Ai:
             ENDPOINT, timeout=90,
             headers={"Authorization": f"Bearer {self.token}",
                      "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
                      "Content-Type": "application/json"},
             json={"model": model, "messages": [{"role": "system", "content": system},
                                                {"role": "user", "content": user}]})
@@ -73,8 +74,13 @@ class Ai:
             if r.status_code >= 400:  # このモデルが使えない場合は次の候補を試す
                 last = f"{model}: {r.status_code} {r.text[:200]}"
                 continue
+            try:
+                content = r.json()["choices"][0]["message"]["content"]
+            except Exception:
+                last = f"{model}: {r.status_code} unexpected body {r.text[:300]!r}"
+                continue
             self.models = [model] + [m for m in self.models if m != model]
-            return _parse_json(r.json()["choices"][0]["message"]["content"])
+            return _parse_json(content)
         raise RuntimeError("AI call failed: " + last)
 
     def write(self, source: dict) -> dict:
