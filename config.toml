@@ -16,8 +16,8 @@ pages_per_keyword = 2
 keep_days_after_release = 30
 
 [ai]
-# GitHub Models のモデルID。上から順に試し、使えたものを使う
-models = ["openai/gpt-4.1-mini", "openai/gpt-4.1"]
+# Gemini API のモデル名。上から順に試し、使えたものを使う（どれも使えなければ自動で探す）
+models = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 # 1回の実行でAIに処理させる新着の上限（無料枠に収めるため）
 max_new_items_per_run = 20
 
