@@ -9,7 +9,7 @@ import os
 import sys
 
 from . import ai as ai_mod
-from . import build, fetch
+from . import build, build_ja, fetch
 from .common import ITEMS_FILE, ROOT, STATS_FILE, load_config, load_json, save_json
 
 SAMPLE = {"title": "サンプル漫画（3）特装版", "author": "見本 太郎", "publisherName": "見本出版",
@@ -68,7 +68,7 @@ def main() -> int:
             known["source"].update({k: src[k] for k in ("salesDate", "itemPrice", "availability")})
             # 表示項目を増やす前に掲載した分は、もう一度AIに通して項目を補う
             retry = known.get("status") == "rejected" and not known.get("retried")
-            stale = known.get("status") == "published" and "title_ja" not in known.get("ai", {})
+            stale = known.get("status") == "published" and "bonus_ja" not in known.get("ai", {})
             if not ((retry or stale) and ai is not None and budget > 0):
                 continue
             items.pop(it["id"])
@@ -85,7 +85,7 @@ def main() -> int:
                 entry.update(status="excluded", reason=draft["exclude_reason"])
                 stat["excluded"] += 1
             else:
-                core = {k: v for k, v in draft.items() if k not in ("title_ja", "author", "publisher")}
+                core = {k: v for k, v in draft.items() if k not in ("title_ja", "author", "publisher", "bonus_ja")}
                 check = ai.verify(src, core)
                 if check.get("ok") is True:
                     draft.pop("include")
@@ -104,6 +104,7 @@ def main() -> int:
             print(f"::warning::item {it['id']} skipped: {ex}")
 
     live = build.build(cfg, items, today)
+    build_ja.build(cfg, items, today)
     stat["live"] = live
     if not dry:
         save_json(ITEMS_FILE, items)
