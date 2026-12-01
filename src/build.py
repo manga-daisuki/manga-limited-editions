@@ -29,7 +29,16 @@ dt{color:var(--mute)}dd{margin:0}
 .jp{color:var(--mute);font-size:.95rem}
 .buy a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px;margin:4px 8px 4px 0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;color:var(--mute);font-size:.85rem}
+.ycredit{font-size:1rem}
+.ycredit a{color:revert}
+.post{margin:14px 0}
+.post textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.post button{margin-top:6px;padding:8px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit}
 """
+
+YAHOO_CREDIT = """<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet -->"""
 
 
 def fmt_date(item: dict) -> str:
@@ -61,13 +70,14 @@ def page(cfg: dict, title: str, body: str, path: str, desc: str = "") -> str:
 <header><div class="wrap">
 <a class="brand" href="{base}/">{e(s['name'])}</a>
 <p>{e(s['tagline'])}</p>
-<nav><a href="{base}/">Upcoming</a><a href="{base}/about.html">How to buy</a><a href="{base}/feed.xml">RSS</a></nav>
+<nav><a href="{base}/">Upcoming</a><a href="{base}/about.html">How to buy</a><a href="{base}/feed.xml">RSS</a><a href="{base}/ja/">日本語</a></nav>
 </div></header>
 <main class="wrap">{body}</main>
 <footer><div class="wrap">
 <p>Release dates and prices come from Japanese retailer data and can change. Always confirm on the store page before ordering.</p>
 {'<p>Some links are affiliate links. We may earn a commission at no extra cost to you.</p>' if cfg['links'] else ''}
-<p>Product data: <a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a>. This site is not affiliated with any publisher.</p>
+<p>This site is not affiliated with any publisher.</p>
+<div class="ycredit">{YAHOO_CREDIT}</div>
 </div></footer>
 </body></html>
 """
