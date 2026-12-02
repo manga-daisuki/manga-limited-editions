@@ -207,5 +207,16 @@
   "note": "",
   "published": 5,
   "rejected": 0
+ },
+ {
+  "date": "2026-12-03",
+  "errors": 0,
+  "excluded": 1,
+  "fetched": 89,
+  "live": 84,
+  "new": 3,
+  "note": "",
+  "published": 2,
+  "rejected": 0
  }
 ]

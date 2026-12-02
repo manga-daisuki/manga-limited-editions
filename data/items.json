@@ -59,6 +59,34 @@
   },
   "status": "published"
  },
+ "4524135358011": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "summary": "This completely limited edition Blu-ray contains the HAMA Tours presents \"Omotenashi Live\" -Sparkle-.",
+   "title_en": "Omnibus / HAMA Tours presents \"Omotenashi Live\" -Sparkle- [Completely Limited Edition] (Blu-ray)",
+   "title_ja": "オムニバス/HAMAツアーズpresents \"おもてなしライブ\" -Sparkle- [完全生産限定版]"
+  },
+  "first_seen": "2026-12-03",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4524135358011",
+   "itemCaption": "【送料無料】2027/06/02発売 オムニバス/HAMAツアーズpresents \"おもてなしライブ\" -Sparkle- [完全生産限定版]、メディア：Blu-ray、発売日：2027/06/02、商品コード：PCXG-50858、JANコード/ISBNコード：4524135358011",
+   "itemPrice": 25300,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/pcxg-50858.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年06月02日",
+   "title": "【送料無料】[Blu-ray]/オムニバス/HAMAツアーズpresents \"おもてなしライブ\" -Sparkle- [完全生産限定版]"
+  },
+  "status": "published"
+ },
  "4534530163707": {
   "ai": {
    "author": "",
@@ -378,8 +406,8 @@
    "image": null,
    "isbn": "4534530165817",
    "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年1月27日 発売",
-   "itemPrice": 6709,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18539.html",
+   "itemPrice": 6622,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/anzx-18539.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年01月27日",
@@ -940,8 +968,8 @@
    "image": null,
    "isbn": "4534530166708",
    "itemCaption": "■納期:発売日お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/02/24<br>■締切日:2026/12/03<br>■販売元:ソニー・ミュージック<br><br>■説明:ななみ添い寝スペシャルBOX付完全生産限定版／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
-   "itemPrice": 16830,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054965.html",
+   "itemPrice": 18216,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18289.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年02月24日",
@@ -2037,6 +2065,38 @@
   },
   "status": "published"
  },
+ "9784041180129": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "Acrylic Stand"
+   ],
+   "bonus_ja": [
+    "アクリルスタンド付き"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "",
+   "summary": "This special edition manga volume includes an acrylic stand.",
+   "title_en": "Hololive Gakuen ~Shiny Smily Stories~ Vol. 1 Special Edition with Acrylic Stand",
+   "title_ja": "ホロライブ学園 〜Shiny Smily Stories〜 1 【特装版】 アクリルスタンド付き"
+  },
+  "first_seen": "2026-12-03",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "角川書店 カドカワコミックス エース",
+   "image": null,
+   "isbn": "9784041180129",
+   "itemCaption": "【送料無料】2027/01発売 塩たこ焼き / カバー株式会社/ホロライブ学園 〜Shiny Smily Stories〜 1 【特装版】 アクリルスタンド付き (角川コミックス・エース)、メディア：BOOK、発売日：2027/01、重量：400g、商品コード：NEOBK-3274004、JANコード/ISBNコード：9784041180129",
+   "itemPrice": 5940,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274004.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2027年01月25日",
+   "title": "【送料無料】[本/雑誌]/ホロライブ学園 〜Shiny Smily Stories〜 1 【特装版】 アクリルスタンド付き (角川コミックス・エース)/塩たこ焼き / カバー株"
+  },
+  "status": "published"
+ },
  "9784041180211": {
   "first_seen": "2026-12-01",
   "reason": "The title romaji in the draft ('Tsugumono') is incorrect; the source title starts with '継母の連れ子が元カノだった' (Mamahaha no Tsurego ga Moto Kano Datta).",
@@ -2045,17 +2105,36 @@
    "author": null,
    "availability": "preorder",
    "category": "趣味の本全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784041180211",
+   "image": null,
    "isbn": "9784041180211",
    "itemCaption": "著者：たかやKi/紙城境介<br>出版社：ＫＡＤＯＫＡＷＡ",
    "itemPrice": 4950,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784041180211.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274002.html",
    "kind": "artbook",
    "publisherName": null,
    "salesDate": "2026年12月25日",
    "title": "継母の連れ子が元カノだった　Ａｒｔ　Ｗｏｒｋｓ　たかやＫｉ画集"
   },
   "status": "rejected"
+ },
+ "9784046607232": {
+  "first_seen": "2026-12-03",
+  "reason": "The record is for a manga volume (shoujo comic), but the kind is specified as artbook.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "少女コミック（中高生、一般）その他",
+   "image": null,
+   "isbn": "9784046607232",
+   "itemCaption": "2027/01発売 Cheong-gwa / CHACHA KIM / CHOKAM/この結婚はどうせうまくいかない 7 【特装版】 飾れるクリアスタンド&amp;線画集付き (フロースコミック)、メディア：BOOK、発売日：2027/01、重量：400g、商品コード：NEOBK-3274003、JANコード/ISBNコード：9784046607232",
+   "itemPrice": 4950,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274003.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年01月15日",
+   "title": "[本/雑誌]/この結婚はどうせうまくいかない 7 【特装版】 飾れるクリアスタンド&amp;線画集付き (フロースコミック)/Cheong-gwa / CHACHA KIM / CHOKAM(コミ"
+  },
+  "status": "excluded"
  },
  "9784049169805": {
   "ai": {
@@ -2134,7 +2213,7 @@
    "author": null,
    "availability": "preorder",
    "category": null,
-   "image": "https://item-shopping.c.yimg.jp/i/j/windybooks_s-9784065460719",
+   "image": null,
    "isbn": "9784065460719",
    "itemCaption": "新品本書店 ウインディブックス 恋愛;男性にもオススメ;女性にもオススメ;ヒューマンドラマ;;イケメン;年上男子;運命;三角関係;初恋;危険な男;クール;ツンデレ;春待つ僕ら;胸キュン;少女コミック;女性コミック;東京;兄弟;",
    "itemPrice": 1430,
@@ -2222,7 +2301,7 @@
    "isbn": "9784065462904",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:講談社<br>発売日:2026年12月04日<br>キーワード:カリスマのおともだち初回限定版 漫画 マンガ まんが かりすまのおともだちしよかいげんていばん カリスマノオトモダチシヨカイゲンテイバン でいずど デイズド",
    "itemPrice": 5500,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4065462908.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/windybooks/s-9784065462904.html",
    "publisherName": null,
    "salesDate": "2026年12月04日",
    "title": "〔予約〕カリスマのおともだち 初回限定版"
@@ -2359,7 +2438,7 @@
    "author": null,
    "availability": "preorder",
    "category": null,
-   "image": null,
+   "image": "https://item-shopping.c.yimg.jp/i/j/bookfan_bk-4253021638",
    "isbn": "9784253021630",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:秋田書店<br>発売日:2026年12月18日<br>シリーズ名等:ヤングチャンピオン・コミックス<br>キーワード:特装版ゴジラギャラクシーオデッセ４ 漫画 マンガ まんが とくそうばんごじらぎやらくしーおでつせい４やんぐち トクソウバンゴジラギヤラクシーオデツセイ４ヤングチ いしぐちじゆう イシグチジユウ",
    "itemPrice": 1760,
@@ -2442,11 +2521,11 @@
    "author": null,
    "availability": "preorder",
    "category": "芸術関連の本全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784768332931",
+   "image": "https://item-shopping.c.yimg.jp/i/j/bookfan_bk-4768332935",
    "isbn": "9784768332931",
    "itemCaption": "著者：佐藤さと<br>出版社：玄光社",
    "itemPrice": 2970,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784768332931.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/bookfan/bk-4768332935.html",
    "kind": "artbook",
    "publisherName": null,
    "salesDate": "2027年03月09日",
@@ -2526,14 +2605,14 @@
    "author": null,
    "availability": "preorder",
    "category": "コミック原画集",
-   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784798643441",
+   "image": null,
    "isbn": "9784798643441",
    "itemCaption": "出版社：ホビージャパン",
    "itemPrice": 6600,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784798643441.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/digitamin/yb199772.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2026年12月03日",
+   "salesDate": "2026年12月31日",
    "title": "高田明美『きまぐれオレンジ☆ロード』画集"
   },
   "status": "published"
