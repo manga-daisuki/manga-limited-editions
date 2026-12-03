@@ -2477,6 +2477,38 @@
   },
   "status": "published"
  },
+ "9784575382655": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "Drama CD"
+   ],
+   "bonus_ja": [
+    "ドラマCD"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "双葉社",
+   "summary": "This is the special edition of volume 14 that includes a drama CD.",
+   "title_en": "Fudanshi Shoukan 14 Special Edition with Drama CD",
+   "title_ja": "腐男子召喚 14 ドラマCD付き特装版"
+  },
+  "first_seen": "2026-12-03",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "ボーイズラブ（BL）コミック",
+   "image": "https://item-shopping.c.yimg.jp/i/j/boox_bk-4575382655",
+   "isbn": "9784575382655",
+   "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:双葉社<br>発売日:2026年12月10日<br>シリーズ名等:マージナルコミックス<br>キーワード:腐男子召喚１４ドラマCD付き特装版 ふだんししようかん１４どらましーでいーつきとくそう フダンシシヨウカン１４ドラマシーデイーツキトクソウ ふじさきもえ フジサキモエ",
+   "itemPrice": 3410,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4575382655.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2026年12月10日",
+   "title": "〔予約〕腐男子召喚 14 ドラマCD付き特装版"
+  },
+  "status": "published"
+ },
  "9784768332511": {
   "ai": {
    "author": "桂正和",
@@ -2497,7 +2529,7 @@
    "isbn": "9784768332511",
    "itemCaption": "著者：桂正和<br>出版社：玄光社",
    "itemPrice": 3960,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784768332511.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-476833251x.html",
    "kind": "artbook",
    "publisherName": null,
    "salesDate": "2026年12月10日",
