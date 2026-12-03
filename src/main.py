@@ -86,7 +86,7 @@ def main() -> int:
                 entry.update(status="excluded", reason=draft["exclude_reason"])
                 stat["excluded"] += 1
             else:
-                core = {k: v for k, v in draft.items() if k not in ("title_ja", "author", "publisher", "bonus_ja")}
+                core = {k: v for k, v in draft.items() if k not in ("title_ja", "author", "publisher", "bonus_ja", "series_ja")}
                 check = ai.verify(src, core)
                 if check.get("ok") is True:
                     draft.pop("include")

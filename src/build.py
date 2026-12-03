@@ -51,6 +51,12 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;colo
 KIND_EN = {"manga": "Manga", "bluray": "Anime Blu-ray/DVD", "cd": "Theme-song CD", "artbook": "Art book"}
 
 
+def verify_tag(cfg: dict) -> str:
+    """Google Search Console の所有権確認タグ（config.toml に確認コードがあるときだけ）。"""
+    code = cfg["site"].get("google_verification")
+    return f'<meta name="google-site-verification" content="{e(code)}">\n' if code else ""
+
+
 def kind_of(it: dict) -> str:
     k = it["source"].get("kind")
     return k if k in KIND_EN else "manga"
@@ -90,7 +96,7 @@ def page(cfg: dict, title: str, body: str, path: str, desc: str = "") -> str:
 <link rel="alternate" type="application/rss+xml" title="{e(s['name'])}" href="{base}/feed.xml">
 <link rel="stylesheet" href="{base}/style.css">
 <link rel="icon" href="{base}/assets/icon-192.png">
-</head><body>
+{verify_tag(cfg)}</head><body>
 <header><div class="wrap">
 <a class="brand" href="{base}/"><img class="logo" src="{base}/assets/icon-192.png" alt="">{e(s['name'])}</a>
 <p>{e(s['tagline'])}</p>
@@ -206,6 +212,7 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
         encoding="utf-8")
 
     urls = [f"{base}/", f"{base}/about.html"] + [f"{base}/items/{i['id']}.html" for i in live]
+    urls += [f"{base}/ja/"] + [f"{base}/ja/items/{i['id']}.html" for i in upcoming]  # 日本語ページ
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{e(u)}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")

@@ -32,6 +32,7 @@ Return a single JSON object and nothing else, with these keys:
 - "bonus_items": list of bonus items explicitly named in the record, in English. Empty list if none are named.
 - "summary": 1-2 plain sentences (max 45 words) describing what this edition is, based only on the record. Do not mention price or release date. No hype words.
 - "title_ja": the Japanese work title with volume number and edition name, copied from the record but with store phrases removed (for example remove 〔予約〕, 【送料無料】, [本/雑誌], shop names, author credits).
+- "series_ja": the name of the manga/anime work only, exactly as written in the record: no volume number, no edition words, no artist name, no brackets. For a CD, the anime the song belongs to. "" if unsure.
 - "author": author name(s) exactly as written in the record, or "" if the record does not name them.
 - "publisher": publisher or imprint name exactly as written in the record, or "" if the record does not name it.
 - "bonus_ja": the same bonus items as "bonus_items", but in Japanese exactly as written in the record. Empty list if none are named."""
@@ -143,7 +144,7 @@ def ground(draft: dict, source: dict) -> dict:
         return unicodedata.normalize("NFKC", str(s or "")).replace(" ", "")
 
     hay = norm(" ".join(str(v) for v in source.values() if v))
-    for k in ("title_ja", "author", "publisher"):
+    for k in ("title_ja", "author", "publisher", "series_ja"):
         parts = [p for p in re.split(r"[\s/／・,、]+", str(draft.get(k) or "")) if p]
         if not parts or not all(norm(p) in hay for p in parts):
             draft[k] = ""
@@ -165,7 +166,7 @@ def clean_draft(d: dict) -> dict:
     if edition not in ("Special Edition", "Limited Edition", "Bundle Edition", "Art Book"):
         edition = "Special Edition"
     bonus = [str(b).strip()[:120] for b in (d.get("bonus_items") or []) if str(b).strip()][:8]
-    extra = {k: str(d.get(k) or "").strip()[:160] for k in ("title_ja", "author", "publisher")}
+    extra = {k: str(d.get(k) or "").strip()[:160] for k in ("title_ja", "author", "publisher", "series_ja")}
     bonus_ja = [str(b).strip()[:80] for b in (d.get("bonus_ja") or []) if str(b).strip()][:8]
     return {"include": True, "title_en": title[:200], "edition_type": edition,
             "bonus_items": bonus, "summary": summary[:400], "bonus_ja": bonus_ja, **extra}

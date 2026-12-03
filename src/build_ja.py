@@ -1,9 +1,11 @@
 """日本の読者向けページ（site/ja/）と、SNS用の投稿文ページを生成する。"""
 import datetime as dt
+import re
+import unicodedata
 from html import escape as e
 from urllib.parse import quote
 
-from .build import code_label, kind_of, thumb
+from .build import code_label, kind_of, thumb, verify_tag
 from .common import SITE
 from .fetch import parse_sales_date
 
@@ -71,7 +73,7 @@ def page(cfg: dict, head: str, body: str, path: str, image: str = "") -> str:
 <link rel="canonical" href="{e(base + '/ja/' + path)}">
 <link rel="stylesheet" href="{base}/style.css">
 <link rel="icon" href="{base}/assets/icon-192.png">
-</head><body>
+{verify_tag(cfg)}</head><body>
 <header><div class="wrap">
 <a class="brand" href="{base}/ja/"><img class="logo" src="{base}/assets/icon-192.png" alt="">{e(s['name_ja'])}</a>
 <p>{e(s['tagline_ja'])}</p>
@@ -154,6 +156,41 @@ def item_page(cfg: dict, it: dict) -> str:
     return page(cfg, title(it), body, f"items/{it['id']}.html", src.get("image") or "")
 
 
+_EDITION = re.compile(r"特装版|限定版|限定盤|同梱版|通常版|完全生産|初回生産|期間生産|初回|復刊版|"
+                      r"Blu-?ray|DVD|Disc|BOX|TVアニメ|劇場アニメ|劇場版|アニメ|予約|(?<![A-Za-z])BD(?![A-Za-z])", re.I)
+_QUOTED = r"[『「]([^』」]{2,40})[』」]"
+_NOT_A_WORK = ("オムニバス", "theart", "official", "公式")
+
+
+def series_tag(it: dict) -> str:
+    """投稿文に付ける作品名のハッシュタグ。AIが抜き出した作品名を優先し、なければ商品名から推定する。"""
+    ai, src = it["ai"], it["source"]
+    name = ai.get("series_ja") or ""
+    if not name:
+        text = unicodedata.normalize("NFKC", title(it))
+        if kind_of(it) == "cd":  # CDは曲名ではなく、アニメの作品名を付ける
+            text += " " + unicodedata.normalize("NFKC", src.get("itemCaption") or "")
+        # かぎかっこは特典名にも使われるので、「アニメ『…』」の形か、商品名の先頭近くにあるものだけ作品名とみなす
+        m = re.search(r"(?:アニメ|映画|劇場版)\s*" + _QUOTED, text) or re.match(r".{0,12}?" + _QUOTED, text)
+        if m:
+            name = m.group(1)
+        elif kind_of(it) != "cd":
+            s = re.sub(r"[\(（【\[〔《＜<].*?(?:[\)）】\]〕》＞>]|$)", " ", text)
+            s = _EDITION.sub(" ", s).replace("/", " ")
+            s = re.split(r"\s*(?:第\s*[0-9一二三四五六七八九十]+\s*[巻期]|[上下]巻|Season\s*\d+|Vol\.?\s*\d+|"
+                         r"(?<![A-Za-z])[0-9]+(?![A-Za-z])|[〜~:]|\s-)", s, flags=re.I)[0]
+            words = s.split()
+            name = words[0] if words else ""
+            if len(words) > 1 and (len(name) < 4 or name.isascii() and words[1].isascii()):
+                name += words[1]  # 「SAKAMOTO DAYS」のような2語の題名や、短すぎる先頭語をつなぐ
+            name = re.sub(r"(?<=.{2})(?:原画集|画集|公式設定資料集|設定資料集)$", "", name)
+    tag = re.sub(r"[^\w]|_", "", unicodedata.normalize("NFKC", name))
+    if (not 2 <= len(tag) <= 24 or tag.isdigit() or tag.isascii() and len(tag) < 4
+            or any(w in tag.lower() for w in _NOT_A_WORK)):
+        return ""
+    return "#" + tag
+
+
 def _weight(text: str) -> int:
     """Xの文字数の数え方（半角1・全角2、上限280）に合わせた長さ。"""
     return sum(1 if ord(c) < 0x1100 else 2 for c in text)
@@ -164,6 +201,9 @@ def post_text(cfg: dict, it: dict) -> str:
     base = cfg["site"]["base_url"].rstrip("/")
     url = f"{base}/ja/items/{it['id']}.html"
     tags = TAGS.get(kind_of(it)) or cfg["site"]["hashtags_ja"]
+    work = series_tag(it)
+    if work:  # 作品名のタグを先頭に。数が増えすぎないよう、全体で3個までにする
+        tags = " ".join([work] + [t for t in tags.split() if t != work][:2])
     name, bonus = title(it), list(it["ai"].get("bonus_ja") or [])
 
     def make() -> tuple[str, int]:
