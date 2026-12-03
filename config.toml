@@ -10,6 +10,8 @@ tagline_ja = "予約受付中の漫画の特装版、アニメBlu-ray・主題�
 hashtags_ja = "#漫画 #特装版 #限定版"
 # Google Search Console の確認コード（HTMLタグ方式の content の値）。空なら出力しない
 google_verification = ""
+# Google Search Console の確認ファイル名（HTMLファイル方式）。サイトの直下に同じ名前で出力する
+google_verification_file = "googleb623a9d82561697f.html"
 
 [rakuten]
 # 楽天アフィリエイトID（リンクに含まれる公開情報）
