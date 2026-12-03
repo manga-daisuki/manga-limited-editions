@@ -219,4 +219,7 @@ def build(cfg: dict, items: dict, today: dt.date) -> int:
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     (SITE / "style.css").write_text(CSS, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
+    gfile = cfg["site"].get("google_verification_file")
+    if gfile:  # Google Search Console の所有権確認ファイル
+        (SITE / gfile).write_text(f"google-site-verification: {gfile}", encoding="utf-8")
     return len(live)
