@@ -1926,7 +1926,7 @@
    "isbn": "9784040766430",
    "itemCaption": "著者：Ｕ３５/羽田宇佐<br>出版社：ＫＡＤＯＫＡＷＡ",
    "itemPrice": 4950,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274449.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784040766430.html",
    "kind": "artbook",
    "publisherName": null,
    "salesDate": "2027年02月19日",
@@ -2025,14 +2025,14 @@
    "author": null,
    "availability": "preorder",
    "category": "ゲーム設定資料集全般",
-   "image": null,
+   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_neobk-3272711",
    "isbn": "9784040900193",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:KADOKAWA Game Linkage<br>発売日:2026年12月07日<br>キーワード:SILENTHILLf公式設定資料集 さいれんとひるえふこうしきせつていしりようしゆうＳ サイレントヒルエフコウシキセツテイシリヨウシユウＳ",
    "itemPrice": 4180,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/windybooks/s-9784040900193.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3272711.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2026年12月07日",
+   "salesDate": "2026年12月06日",
    "title": "〔予約〕SILENT HILL f公式設定資料集/ゲーム"
   },
   "status": "published"
@@ -2246,7 +2246,7 @@
    "author": null,
    "availability": "preorder",
    "category": null,
-   "image": null,
+   "image": "https://item-shopping.c.yimg.jp/i/j/windybooks_s-9784065460719",
    "isbn": "9784065460719",
    "itemCaption": "新品本書店 ウインディブックス 恋愛;男性にもオススメ;女性にもオススメ;ヒューマンドラマ;;イケメン;年上男子;運命;三角関係;初恋;危険な男;クール;ツンデレ;春待つ僕ら;胸キュン;少女コミック;女性コミック;東京;兄弟;",
    "itemPrice": 1430,
@@ -2310,6 +2310,39 @@
    "publisherName": null,
    "salesDate": "2026年12月09日",
    "title": "〔予約〕特装版 波うららかに、めおと日和 13"
+  },
+  "status": "published"
+ },
+ "9784065461730": {
+  "ai": {
+   "author": "江口夏実",
+   "bonus_items": [
+    "Shoulder-riding Ikebukuro-san eco bag"
+   ],
+   "bonus_ja": [
+    "肩のりイケブクロさんエコバッグ"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "講談社キャラクターズA",
+   "series_ja": "出禁のモグラ",
+   "summary": "Limited edition of Dekin no Mogura Volume 14. It comes bundled with a shoulder-riding Ikebukuro-san eco bag.",
+   "title_en": "Dekin no Mogura 14 [Limited Edition] with Shoulder-Riding Ikebukuro-san Eco Bag",
+   "title_ja": "出禁のモグラ 14 【限定版】 肩のりイケブクロさんエコバッグ付き"
+  },
+  "first_seen": "2026-12-05",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "講談社 モーニングコミックス",
+   "image": null,
+   "isbn": "9784065461730",
+   "itemCaption": "2026/12発売 江口夏実/出禁のモグラ 14 【限定版】 肩のりイケブクロさんエコバッグ付き (講談社キャラクターズA)、メディア：BOOK、発売日：2026/12、重量：450g、商品コード：NEOBK-3274939、JANコード/ISBNコード：9784065461730",
+   "itemPrice": 3795,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274939.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2026年12月22日",
+   "title": "[本/雑誌]/出禁のモグラ 14 【限定版】 肩のりイケブクロさんエコバッグ付き (講談社キャラクターズA)/江口夏実(コミックス)"
   },
   "status": "published"
  },
@@ -2775,14 +2808,14 @@
    "author": null,
    "availability": "preorder",
    "category": "芸術関連の本全般",
-   "image": null,
+   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784991487835",
    "isbn": "9784991487835",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:サイピク<br>発売日:2027年02月17日<br>キーワード:TVアニメ「光が死んだ夏」原画集 てれびあにめひかるがしんだなつげんがしゅう テレビアニメヒカルガシンダナツゲンガシュウ",
    "itemPrice": 4400,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4991487838.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784991487835.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2027年02月17日",
+   "salesDate": "2027年02月22日",
    "title": "〔予約〕TVアニメ「光が死んだ夏」原画集"
   },
   "status": "published"
