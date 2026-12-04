@@ -250,8 +250,8 @@
    "image": null,
    "isbn": "4534530165350",
    "itemCaption": "2026年12月23日発売 TVアニメ (クレハ、早見沙織、梅原裕一郎、石見舞菜香、逢坂良太、田中日香里、重国浩子、横山克)<br>2026年12月23日 発売",
-   "itemPrice": 7700,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/monoichi/anzx-18367-p12.html",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18367.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2026年12月23日",
@@ -406,8 +406,8 @@
    "image": null,
    "isbn": "4534530165817",
    "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年1月27日 発売",
-   "itemPrice": 6709,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18539.html",
+   "itemPrice": 6622,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/anzx-18539.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年01月27日",
@@ -2025,11 +2025,11 @@
    "author": null,
    "availability": "preorder",
    "category": "ゲーム設定資料集全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/boox_bk-4040900197",
+   "image": null,
    "isbn": "9784040900193",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:KADOKAWA Game Linkage<br>発売日:2026年12月07日<br>キーワード:SILENTHILLf公式設定資料集 さいれんとひるえふこうしきせつていしりようしゆうＳ サイレントヒルエフコウシキセツテイシリヨウシユウＳ",
    "itemPrice": 4180,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4040900197.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/windybooks/s-9784040900193.html",
    "kind": "artbook",
    "publisherName": null,
    "salesDate": "2026年12月07日",
@@ -2136,6 +2136,39 @@
   },
   "status": "excluded"
  },
+ "9784046608987": {
+  "ai": {
+   "author": "久遠まこと / 石のやっさん",
+   "bonus_items": [
+    "Acrylic stand"
+   ],
+   "bonus_ja": [
+    "アクリルスタンド"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "メディアファクトリー MFコミックス",
+   "series_ja": "勇者に全部奪われた俺は勇者の母親とパーティを組みました!",
+   "summary": "This is a special edition of volume 9 that includes an acrylic stand.",
+   "title_en": "Yuusha ni Zenbu Ubawareta Ore wa Yuusha no Hahaoya to Party wo Kumimashita! 9 Special Edition",
+   "title_ja": "勇者に全部奪われた俺は勇者の母親とパーティを組みました! 9 【特装版】 アクリルスタンド付き (MFC)"
+  },
+  "first_seen": "2026-12-05",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "メディアファクトリー MFコミックス",
+   "image": null,
+   "isbn": "9784046608987",
+   "itemCaption": "2027/04発売 久遠まこと / 石のやっさん/勇者に全部奪われた俺は勇者の母親とパーティを組みました! 9 【特装版】 アクリルスタンド付き (MFC)、メディア：BOOK、発売日：2027/04、重量：340g、商品コード：NEOBK-3274935、JANコード/ISBNコード：9784046608987",
+   "itemPrice": 3410,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274935.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2027年04月23日",
+   "title": "[本/雑誌]/勇者に全部奪われた俺は勇者の母親とパーティを組みました! 9 【特装版】 アクリルスタンド付き (MFC)/久遠まこと / 石のやっさん(コミックス"
+  },
+  "status": "published"
+ },
  "9784049169805": {
   "ai": {
    "author": "raemz",
@@ -2213,7 +2246,7 @@
    "author": null,
    "availability": "preorder",
    "category": null,
-   "image": "https://item-shopping.c.yimg.jp/i/j/windybooks_s-9784065460719",
+   "image": null,
    "isbn": "9784065460719",
    "itemCaption": "新品本書店 ウインディブックス 恋愛;男性にもオススメ;女性にもオススメ;ヒューマンドラマ;;イケメン;年上男子;運命;三角関係;初恋;危険な男;クール;ツンデレ;春待つ僕ら;胸キュン;少女コミック;女性コミック;東京;兄弟;",
    "itemPrice": 1430,
@@ -2742,14 +2775,14 @@
    "author": null,
    "availability": "preorder",
    "category": "芸術関連の本全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784991487835",
+   "image": null,
    "isbn": "9784991487835",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:サイピク<br>発売日:2027年02月17日<br>キーワード:TVアニメ「光が死んだ夏」原画集 てれびあにめひかるがしんだなつげんがしゅう テレビアニメヒカルガシンダナツゲンガシュウ",
    "itemPrice": 4400,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784991487835.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4991487838.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2027年02月22日",
+   "salesDate": "2027年02月17日",
    "title": "〔予約〕TVアニメ「光が死んだ夏」原画集"
   },
   "status": "published"
