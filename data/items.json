@@ -406,8 +406,8 @@
    "image": null,
    "isbn": "4534530165817",
    "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年1月27日 発売",
-   "itemPrice": 6622,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/anzx-18539.html",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18539.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年01月27日",
@@ -508,8 +508,8 @@
    "image": null,
    "isbn": "4534530165879",
    "itemCaption": "【送料無料】2027年4月28日発売 TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年4月28日 発売",
-   "itemPrice": 6622,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/surprise-flower/anzx-18554.html",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18554.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年04月28日",
@@ -1635,6 +1635,39 @@
   },
   "status": "published"
  },
+ "4988003896263": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "CD"
+   ],
+   "bonus_ja": [
+    "CD"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance",
+   "summary": "This is the limited edition Blu-ray release of Magical Girl Lyrical Nanoha EXCEEDS Gun Blaze Vengeance Vol.3, featuring a bonus CD.",
+   "title_en": "Mahou Shoujo Lyrical Nanoha EXCEEDS Gun Blaze Vengeance Blu-ray Vol.3 [Blu-ray+CD / Limited Edition]",
+   "title_ja": "「魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance」 Blu-ray Vol.3 [Blu-ray+CD/初回限定版]"
+  },
+  "first_seen": "2026-12-06",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_kizx-90747",
+   "isbn": "4988003896263",
+   "itemCaption": "【送料無料】2026/12/09発売 アニメ/「魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance」 Blu-ray Vol.3 [Blu-ray+CD/初回限定版]、メディア：Blu-ray、発売日：2026/12/09、重量：230g、商品コード：KIZX-90747、JANコード/ISBNコード：4988003896263",
+   "itemPrice": 15180,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/kizx-90747.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2026年12月09日",
+   "title": "【送料無料】[Blu-ray]/アニメ/「魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance」 Blu-ray Vol.3 [Blu-ray+CD/初回限定版]"
+  },
+  "status": "published"
+ },
  "4988064677832": {
   "ai": {
    "author": "",
@@ -2025,14 +2058,14 @@
    "author": null,
    "availability": "preorder",
    "category": "ゲーム設定資料集全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_neobk-3272711",
+   "image": null,
    "isbn": "9784040900193",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:KADOKAWA Game Linkage<br>発売日:2026年12月07日<br>キーワード:SILENTHILLf公式設定資料集 さいれんとひるえふこうしきせつていしりようしゆうＳ サイレントヒルエフコウシキセツテイシリヨウシユウＳ",
    "itemPrice": 4180,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3272711.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/windybooks/s-9784040900193.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2026年12月06日",
+   "salesDate": "2026年12月07日",
    "title": "〔予約〕SILENT HILL f公式設定資料集/ゲーム"
   },
   "status": "published"
@@ -2116,6 +2149,35 @@
    "title": "継母の連れ子が元カノだった　Ａｒｔ　Ｗｏｒｋｓ　たかやＫｉ画集"
   },
   "status": "rejected"
+ },
+ "9784045002984": {
+  "ai": {
+   "author": "和山やま",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Special Edition",
+   "publisher": "ＫＡＤＯＫＡＷ",
+   "series_ja": "",
+   "summary": "A special edition four-volume manga set featuring works by Yama Wayama.",
+   "title_en": "Beam Comics Wayama Yama Sakuhin 4-satsu Set Special Edition",
+   "title_ja": "ビームコミックス 和山やま作品４冊セット 特装版"
+  },
+  "first_seen": "2026-12-06",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "エンターブレイン ビームコミックス",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784045002984",
+   "isbn": "9784045002984",
+   "itemCaption": "著者：和山やま<br>出版社：ＫＡＤＯＫＡＷ",
+   "itemPrice": 11000,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784045002984.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2026年12月11日",
+   "title": "ビームコミックス  和山やま作品４冊セット　特装版"
+  },
+  "status": "published"
  },
  "9784046607232": {
   "first_seen": "2026-12-03",
@@ -2246,7 +2308,7 @@
    "author": null,
    "availability": "preorder",
    "category": null,
-   "image": "https://item-shopping.c.yimg.jp/i/j/windybooks_s-9784065460719",
+   "image": null,
    "isbn": "9784065460719",
    "itemCaption": "新品本書店 ウインディブックス 恋愛;男性にもオススメ;女性にもオススメ;ヒューマンドラマ;;イケメン;年上男子;運命;三角関係;初恋;危険な男;クール;ツンデレ;春待つ僕ら;胸キュン;少女コミック;女性コミック;東京;兄弟;",
    "itemPrice": 1430,
@@ -2808,14 +2870,14 @@
    "author": null,
    "availability": "preorder",
    "category": "芸術関連の本全般",
-   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784991487835",
+   "image": null,
    "isbn": "9784991487835",
    "itemCaption": "※商品画像はイメージや仮デザインが含まれている場合があります。帯の有無など実際と異なる場合があります。<br><br>出版社:サイピク<br>発売日:2027年02月17日<br>キーワード:TVアニメ「光が死んだ夏」原画集 てれびあにめひかるがしんだなつげんがしゅう テレビアニメヒカルガシンダナツゲンガシュウ",
    "itemPrice": 4400,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784991487835.html",
+   "itemUrl": "https://store.shopping.yahoo.co.jp/boox/bk-4991487838.html",
    "kind": "artbook",
    "publisherName": null,
-   "salesDate": "2027年02月22日",
+   "salesDate": "2027年02月17日",
    "title": "〔予約〕TVアニメ「光が死んだ夏」原画集"
   },
   "status": "published"
