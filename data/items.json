@@ -2577,6 +2577,25 @@
   },
   "status": "published"
  },
+ "9784295209065": {
+  "first_seen": "2026-12-08",
+  "reason": "The record does not tie this art book to a manga, anime, or game work, or to a manga artist or illustrator.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "趣味の本全般",
+   "image": null,
+   "isbn": "9784295209065",
+   "itemCaption": "著者：尾崎ドミノ<br>出版社：インプレス",
+   "itemPrice": 3300,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784295209065.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年02月24日",
+   "title": "尾崎ドミノ画集　UNION"
+  },
+  "status": "excluded"
+ },
  "9784301008460": {
   "ai": {
    "author": "",

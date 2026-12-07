@@ -361,5 +361,16 @@
   "note": "",
   "published": 0,
   "rejected": 0
+ },
+ {
+  "date": "2026-12-08",
+  "errors": 1,
+  "excluded": 1,
+  "fetched": 92,
+  "live": 89,
+  "new": 2,
+  "note": "",
+  "published": 0,
+  "rejected": 0
  }
 ]
