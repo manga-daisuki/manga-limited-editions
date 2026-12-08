@@ -837,7 +837,7 @@
    "author": null,
    "availability": "preorder",
    "category": "テレビアニメの映像ソフト",
-   "image": "https://item-shopping.c.yimg.jp/i/j/amiami_med-dvd2-61205",
+   "image": null,
    "isbn": "4534530166647",
    "itemCaption": "種別:Blu-ray アニメテレビアニメ 発売日:2027/04/07 販売元:アニプレックス 登録日:2026/10/20 Lynn 亀井隆広 ホタルノヨメイリ 2026年日本のテレビアニメ TVアニメホタルの嫁入り TVアニメ アニメ 橘オレコ ANZX-16841〜16843 アニメーション ブルーレイ BD ホタ嫁 特典:キャラクターデザイン愛敬由紀子描き下ろしジャケットイラスト／特製ブックレット／原作・橘オレコ描き下ろし漫画／刺繍缶バッジ 解説:名家に生まれ美貌に恵まれるも、余命わずかと言われている伯爵家の令嬢・桐ヶ谷紗都子の夢は名家に嫁ぎ父の誇りになること。ある夜、何者かの企てによって連れ去られてしまい、絶体絶命の場面に居合わせた殺し屋・後藤進平に「私たち結婚しましょう。私と一緒になれば全てが手に入ります。」と咄嗟の嘘をつく。「運命の相手だ」と紗都子を狂愛する進平と自らの使命と進平への想いの間で揺れる紗都子の一途で許されぬ愛のかたち。",
    "itemPrice": 18700,
@@ -868,8 +868,8 @@
    "image": null,
    "isbn": "4534530166654",
    "itemCaption": "【全巻連動購入特典について】 ・あみあみ全巻連動購入特典は「F3キャンバスアート」となります。 ・「Blu-rayもしくはDVD第一巻〜第二巻」まで全巻ご購入頂いた場合のみ対象となります。Blu-rayとDVDを混合してお買い上げの場合は対象外となりますのでご注意下さい。 ・確実に特典をご希望される方は【2027/05/25】までに「Blu-rayもしくはDVD第一巻〜第二巻」全てをご注文ください。 ・一部該当商品の完売時など、早期に終了する場合も御座います。予めご容赦下さい。 ・同一メールアドレス・同一サイトにてお買い上げ頂いた場合のみ対象となります。 ・特典は【第二巻】の発売時に合わせて発送いたします。 <br>◆検索ワード：nw261010 Lynn 内山昂輝 伊東健人 津田健次郎 _09988 _09996 _09997 _09999 CTG007 b0000283 b0000101 t034397 prei",
-   "itemPrice": 17204,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-16844.html",
+   "itemPrice": 18700,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/amiami/med-dvd2-61207.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年07月07日",
@@ -1261,6 +1261,35 @@
    "publisherName": null,
    "salesDate": "2027年03月31日",
    "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい 3《完全生産限定版》 (初回限定) 【Blu-ray】"
+  },
+  "status": "published"
+ },
+ "4534530166968": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "ブレス",
+   "summary": "This is a limited edition Blu-ray release of the anime series Buresu Vol.1.",
+   "title_en": "Buresu Vol.1 Limited Edition",
+   "title_ja": "ブレス Vol.1 [完全生産限定版]"
+  },
+  "first_seen": "2026-12-09",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530166968",
+   "itemCaption": "【送料無料】2027/01/27発売 アニメ/ブレス Vol.1 [完全生産限定版]、メディア：Blu-ray、発売日：2027/01/27、重量：280g、商品コード：ANZX-18331、JANコード/ISBNコード：4534530166968",
+   "itemPrice": 9108,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18331.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年01月27日",
+   "title": "【送料無料】[Blu-ray]/アニメ/ブレス Vol.1 [完全生産限定版]"
   },
   "status": "published"
  },
@@ -2581,6 +2610,39 @@
    "publisherName": null,
    "salesDate": "2026年12月09日",
    "title": "【送料無料】[本/雑誌]/薬屋のひとりごと〜猫猫の後宮謎解き手帳〜 23 【特装版】 ポストカードブック付き (サンデーGXコミックス)/日向夏/原作 倉田三"
+  },
+  "status": "published"
+ },
+ "9784099432522": {
+  "ai": {
+   "author": "掛丸翔 / バンダイ",
+   "bonus_items": [
+    "2 Gold Bariba Coins"
+   ],
+   "bonus_ja": [
+    "金のバリバコイン2枚"
+   ],
+   "edition_type": "Special Edition",
+   "publisher": "小学館",
+   "series_ja": "逆転バリバリバース",
+   "summary": "This special edition of Gyakuten Baribariverse volume 2 comes with two gold Bariba coins.",
+   "title_en": "Gyakuten Baribariverse 2 Special Edition with 2 Gold Bariba Coins",
+   "title_ja": "逆転バリバリバース 2 【特装版】 金のバリバコイン2枚つき"
+  },
+  "first_seen": "2026-12-09",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "小学館 てんとう虫コミックススペシャル",
+   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_neobk-3274942",
+   "isbn": "9784099432522",
+   "itemCaption": "2026/12発売 掛丸翔 / バンダイ/逆転バリバリバース 2 【特装版】 金のバリバコイン2枚つき (てんとう虫コミックス スペシャル)、メディア：BOOK、発売日：2026/12、重量：240g、商品コード：NEOBK-3274942、JANコード/ISBNコード：9784099432522",
+   "itemPrice": 1760,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274942.html",
+   "kind": "manga",
+   "publisherName": null,
+   "salesDate": "2026年12月25日",
+   "title": "[本/雑誌]/逆転バリバリバース 2 【特装版】 金のバリバコイン2枚つき (てんとう虫コミックス スペシャル)/掛丸翔 / バンダイ(コミックス)"
   },
   "status": "published"
  },
