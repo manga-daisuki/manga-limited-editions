@@ -3090,6 +3090,44 @@
   },
   "status": "published"
  },
+ "9784802218634": {
+  "first_seen": "2026-12-19",
+  "reason": "The record does not tie this art book to a manga, anime, or game work, or identify the creator as a manga artist or illustrator.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "趣味の本全般",
+   "image": null,
+   "isbn": "9784802218634",
+   "itemCaption": "著者：飯沼俊規<br>出版社：イカロス出版",
+   "itemPrice": 3520,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784802218634.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年03月10日",
+   "title": "飯沼俊規画集2"
+  },
+  "status": "excluded"
+ },
+ "9784802218641": {
+  "first_seen": "2026-12-19",
+  "reason": "The record does not tie the art book to a manga, anime, or game work, or identify the creator as a manga artist or illustrator.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "趣味の本全般",
+   "image": null,
+   "isbn": "9784802218641",
+   "itemCaption": "出版社：イカロス出版",
+   "itemPrice": 8800,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784802218641.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年03月10日",
+   "title": "飯沼俊規画集2（仮）　アクリルスタンド付き特装版"
+  },
+  "status": "excluded"
+ },
  "9784825000810": {
   "ai": {
    "author": "つきや",
