@@ -1615,6 +1615,35 @@
   },
   "status": "published"
  },
+ "4534530167750": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "らんま1/2",
+   "summary": "This is the limited edition Blu-ray box set volume 3 for the anime Ranma 1/2.",
+   "title_en": "Ranma 1/2 Blu-ray BOX Vol.3 [Limited Edition]",
+   "title_ja": "らんま1/2 Blu-ray BOX Vol.3 [完全生産限定版]"
+  },
+  "first_seen": "2026-12-20",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": null,
+   "isbn": "4534530167750",
+   "itemCaption": "【送料無料】2027/10/06発売 アニメ/らんま1/2 Blu-ray BOX Vol.3 [完全生産限定版]、メディア：Blu-ray、発売日：2027/10/06、重量：500g、商品コード：ANZX-18111、JANコード/ISBNコード：4534530167750",
+   "itemPrice": 28336,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18111.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年10月06日",
+   "title": "【送料無料】[Blu-ray]/アニメ/らんま1/2 Blu-ray BOX Vol.3 [完全生産限定版]"
+  },
+  "status": "published"
+ },
  "4540774248735": {
   "first_seen": "2026-12-01",
   "reason": "The draft contains an unsupported edition_type: 'Limited Edition' (source only specifies 'アニメ盤' / Anime Edition).",
@@ -2606,7 +2635,7 @@
    "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/neobk-3274939.html",
    "kind": "manga",
    "publisherName": null,
-   "salesDate": "2026年12月22日",
+   "salesDate": "2026年12月21日",
    "title": "[本/雑誌]/出禁のモグラ 14 【限定版】 肩のりイケブクロさんエコバッグ付き (講談社キャラクターズA)/江口夏実(コミックス)"
   },
   "status": "published"
