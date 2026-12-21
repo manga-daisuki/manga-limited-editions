@@ -715,11 +715,11 @@
    "author": null,
    "availability": "preorder",
    "category": "テレビアニメの映像ソフト",
-   "image": "https://item-shopping.c.yimg.jp/i/j/esdigital_11054955",
+   "image": "https://item-shopping.c.yimg.jp/i/j/dss_anzx-18581",
    "isbn": "4534530166500",
    "itemCaption": "■納期:発売日以降お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2026/12/23<br>■販売元:ソニー・ミュージック<br><br>■説明:シリーズ解説 メカと美少女の無限の可能性！／高村和宏監督による完全新作オリジナルTVアニメ、始動！  『バーテックスフォース』 オキナワの北部に住む中学生・東道明は、姉の晴香、カフェを営む母親の3人で平穏な日常を送っていた。だが、この家族にはある秘密があった。晴香は父からエンジンと呼ばれる力を受け継いでおり、他人にその力を隠して生活していたのだ。一方、明は父の力を継いでおらず、自らの弱さにコンプレックスを抱いていた。そんな中、パワーダウンと呼ばれる世界中のネットワークが麻痺する現象が起こる。不便さを感じながら日常を送っていた明たちだったが、突如晴香の額が赤く光る。それは、かつてEDVAが地球に迫ったとき、父の身に起きたのと同じ現象だ....<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
-   "itemPrice": 13244,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054955.html",
+   "itemPrice": 13105,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/dss/anzx-18581.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2026年12月23日",
@@ -2014,6 +2014,25 @@
    "title": "【送料無料】[Blu-ray]/アニメ/「魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance」 Blu-ray Vol.3 [Blu-ray+CD/初回限定版]"
   },
   "status": "published"
+ },
+ "4988031924037": {
+  "first_seen": "2026-12-22",
+  "reason": "The item is a vinyl record (LP) and a general studio album, not an anime CD single or soundtrack.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽ロック、ポップスの音楽ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/reikodoshop_nlp-20261221-upjh9104",
+   "isbn": "4988031924037",
+   "itemCaption": "【2LP(重量盤)】<br><br>●18作目となるスピッツ待望のニューアルバム発売決定！<br>TBS系 金曜ドラマ『Tシャツが乾くまで』主題歌「見知らぬ糸」、キリン 午後の紅茶「遠くの町の夏の午後」篇・<br>午後の紅茶 FRUITS &amp; ICE TEA「午後のフルーツティー」篇 CMソング「キツネノボタン」、<br>TVアニメ『SPY×FAMILY』Season 3 オープニング主題歌「灯を護る」を含む全13曲収録！<br><br>メディア掲載レビューほか<br><br>18作目となるスピッツ待望のニューアルバム発売決定!TBS系 金曜ドラマ『Tシャツが乾くまで』主題歌「見知らぬ糸」、キリン『午後の紅茶「遠くの町の夏の午後」篇・午後の紅茶 FRUITS &amp; ICE TEA「午後のフルーツティー」篇』CMソング「キツネノボタン」、TVアニメ『SPY×FAMILY』Season 3 オープニング主題歌「灯を護る」を含む全13曲収録! (C)RS",
+   "itemPrice": 5280,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/reikodoshop/nlp-20261221-upjh9104.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2026年12月23日",
+   "title": "【新品・ご予約 2026/12/23発売】新品＃LP/レコード ｋｅｔｔｌｅ  ケトル（初回限定盤) [Analog] スピッツ"
+  },
+  "status": "excluded"
  },
  "4988064677832": {
   "ai": {
