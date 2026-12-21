@@ -440,8 +440,8 @@
    "image": null,
    "isbn": "4534530165831",
    "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年2月24日 発売",
-   "itemPrice": 7007,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11053100.html",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18544.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年02月24日",
@@ -474,8 +474,8 @@
    "image": null,
    "isbn": "4534530165855",
    "itemCaption": "TVアニメ (むちまろ、坂田将吾、白石晴香、富田美憂、河野ひより、石上静香、今村亮、菊谷知樹)<br>2027年3月31日 発売",
-   "itemPrice": 7007,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11053096.html",
+   "itemPrice": 6709,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/felista/anzx-18549.html",
    "kind": "bluray",
    "publisherName": "ソニーミュージック",
    "salesDate": "2027年03月31日",
@@ -1036,8 +1036,8 @@
    "image": null,
    "isbn": "4534530166722",
    "itemCaption": "■納期:発売日お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/03/31<br>■締切日:2026/12/17<br>■販売元:ソニー・ミュージック<br><br>■説明:はつみ添い寝スペシャルBOX付完全生産限定版／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/06",
-   "itemPrice": 17765,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054972.html",
+   "itemPrice": 19228,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18293.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年03月31日",
@@ -1072,8 +1072,8 @@
    "image": null,
    "isbn": "4534530166739",
    "itemCaption": "種別:Blu-ray アニメテレビアニメ 発売日:2027/03/31 販売元:アニプレックス 登録日:2026/10/06 島崎信長 大橋一輝 マジカルエクスプローラー 2026年日本のテレビアニメ WHITE FOX制作作品 TVアニメ アニメ マジカルエクスプローラー マジエク アニメーション ブルーレイ BD 特典:キャラクターデザイン 木宮亮介描き下ろし三方背ケース／原作者 入栖書き下ろし小説／特製ブックレット 解説:伝説の美少女ゲーム『マジカル★エクスプローラー』。俺が転生したのは、チート能力でヒロインに囲まれる主人公ではなく、不遇な友人キャラ・幸助だった…!だが俺には、このゲームを隅々までやり込んだ前世の知識がある!さらに、隠れ設定“世界最高峰の魔力量”があり、主人公すら凌駕できるポテンシャルも…?この世界で出会った憧れのヒロイン達をハッピーエンドに導くため、友人キャラの幸助がこの世界で奮闘する―!",
-   "itemPrice": 7920,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11054969.html",
+   "itemPrice": 7664,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/dss/anzx-18297.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年03月31日",
@@ -1313,8 +1313,8 @@
    "image": null,
    "isbn": "4534530166975",
    "itemCaption": "【送料無料】2027/02/24発売 アニメ/ブレス Vol.2 [完全生産限定版]、メディア：Blu-ray、発売日：2027/02/24、重量：300g、商品コード：ANZX-18333、JANコード/ISBNコード：4534530166975",
-   "itemPrice": 8811,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11061286.html",
+   "itemPrice": 9108,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18333.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年02月24日",
@@ -1632,11 +1632,11 @@
    "author": null,
    "availability": "preorder",
    "category": "テレビアニメの映像ソフト",
-   "image": null,
+   "image": "https://item-shopping.c.yimg.jp/i/j/amiami_med-dvd2-61470",
    "isbn": "4534530167750",
    "itemCaption": "【送料無料】2027/10/06発売 アニメ/らんま1/2 Blu-ray BOX Vol.3 [完全生産限定版]、メディア：Blu-ray、発売日：2027/10/06、重量：500g、商品コード：ANZX-18111、JANコード/ISBNコード：4534530167750",
-   "itemPrice": 28336,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-18111.html",
+   "itemPrice": 27720,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/amiami/med-dvd2-61470.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年10月06日",
@@ -1820,6 +1820,138 @@
   },
   "status": "published"
  },
+ "4582515779900": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "Love-Filled Sticker Sheet"
+   ],
+   "bonus_ja": [
+    "Loveが溢れるステッカーシート"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "結界師の一輪華",
+   "summary": "This Limited Edition 1 CD and Blu-ray set features Love Is Blind by Naniwa Danshi, including the TV anime Kekkaishi no Ichirinka opening theme song Ichirinka. It comes with a bonus sticker sheet.",
+   "title_en": "Naniwa Danshi - Love Is Blind [Limited Edition 1] [CD+BD]",
+   "title_ja": "Love Is Blind ＜初回限定盤1＞［CD+BD］"
+  },
+  "first_seen": "2026-12-22",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽アイドルの音楽ソフト",
+   "image": null,
+   "isbn": "4582515779900",
+   "itemCaption": "橋口洋平（wacci）氏の書き下ろし楽曲！<br>なにわ男子、6年目のスタートは“目に見えない愛”がテーマの少し大人なラブソング。<br><br>「Love Is Blind」はメンバーの西畑大吾主演 テレビ朝日系 オシドラサタデー「僕と彼女の49日」の主題歌。<br>目に見えない、形のない存在である「愛」をテーマにした、大切な人への感謝の気持ちや人生の尊さを感じさせる1曲。<br>今作はwacciの橋口洋平氏による書き下ろし楽曲。聞く人すべての“暮らし”の中にそっと入り込んでいくwacciの世界観になにわ男子らしい煌めきや、一段大人に成長したあたたかさや切なさもプラスされた珠玉のラブソングです。<br>また、全形態共通収録のカップリング曲「一輪華」はTVアニメ「結界師の一輪華」のオープニング主題歌。<br>アニメの世界観がそのまま楽曲になった様な、和風ファンタジーの幻想的な空気の中になにわ男子のクールで芯のある新たな魅力が際立ち、一輪の華のような凛とした強さと儚さを併せ持つエモーショナルなアップチューンです。<br>",
+   "itemPrice": 1650,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kashiwayamusic/lcca-6317.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "《特典付:Loveが溢れるステッカーシート》なにわ男子 / Love Is Blind ＜初回限定盤1＞［CD+BD］"
+  },
+  "status": "published"
+ },
+ "4582515779917": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "\"Love-filled\" sticker sheet"
+   ],
+   "bonus_ja": [
+    "Loveが溢れるステッカーシート"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "結界師の一輪華",
+   "summary": "This limited edition CD and DVD single includes the track Love Is Blind and the TV anime Kekkaishi no Ichirinka opening theme song Ichirinka by Naniwa Danshi. It comes with a sticker sheet.",
+   "title_en": "Naniwa Danshi - Love Is Blind [Limited Edition 1] [CD+DVD]",
+   "title_ja": "なにわ男子 / Love Is Blind ＜初回限定盤1＞［CD+DVD］"
+  },
+  "first_seen": "2026-12-22",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽アイドルの音楽ソフト",
+   "image": null,
+   "isbn": "4582515779917",
+   "itemCaption": "橋口洋平（wacci）氏の書き下ろし楽曲！<br>なにわ男子、6年目のスタートは“目に見えない愛”がテーマの少し大人なラブソング。<br><br>「Love Is Blind」はメンバーの西畑大吾主演 テレビ朝日系 オシドラサタデー「僕と彼女の49日」の主題歌。<br>目に見えない、形のない存在である「愛」をテーマにした、大切な人への感謝の気持ちや人生の尊さを感じさせる1曲。<br>今作はwacciの橋口洋平氏による書き下ろし楽曲。聞く人すべての“暮らし”の中にそっと入り込んでいくwacciの世界観になにわ男子らしい煌めきや、一段大人に成長したあたたかさや切なさもプラスされた珠玉のラブソングです。<br>また、全形態共通収録のカップリング曲「一輪華」はTVアニメ「結界師の一輪華」のオープニング主題歌。<br>アニメの世界観がそのまま楽曲になった様な、和風ファンタジーの幻想的な空気の中になにわ男子のクールで芯のある新たな魅力が際立ち、一輪の華のような凛とした強さと儚さを併せ持つエモーショナルなアップチューンです。<br>",
+   "itemPrice": 1650,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kashiwayamusic/lcca-6319.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "《特典付:Loveが溢れるステッカーシート》なにわ男子 / Love Is Blind ＜初回限定盤1＞［CD+DVD］"
+  },
+  "status": "published"
+ },
+ "4582515779924": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "Nyaniwa Danshi \"Icchan Kawaii\" Die-cut Sticker Set (Set of 7)"
+   ],
+   "bonus_ja": [
+    "にゃにわん男子が“いっちゃんカワイイ”ダイカットステッカーセット（7枚セット）"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "結界師の一輪華",
+   "summary": "Limited Edition 2 CD and Blu-ray set by Naniwa Danshi, featuring \"Ichirinka,\" the opening theme song for the TV anime Kekkaishi no Ichirinka. Includes a die-cut sticker set.",
+   "title_en": "Naniwa Danshi - Love Is Blind [Limited Edition 2] [CD+BD]",
+   "title_ja": "なにわ男子 / Love Is Blind ＜初回限定盤2＞［CD+BD］"
+  },
+  "first_seen": "2026-12-22",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽アイドルの音楽ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kashiwayamusic_lcca-6321",
+   "isbn": "4582515779924",
+   "itemCaption": "橋口洋平（wacci）氏の書き下ろし楽曲！<br>なにわ男子、6年目のスタートは“目に見えない愛”がテーマの少し大人なラブソング。<br><br>「Love Is Blind」はメンバーの西畑大吾主演 テレビ朝日系 オシドラサタデー「僕と彼女の49日」の主題歌。<br>目に見えない、形のない存在である「愛」をテーマにした、大切な人への感謝の気持ちや人生の尊さを感じさせる1曲。<br>今作はwacciの橋口洋平氏による書き下ろし楽曲。聞く人すべての“暮らし”の中にそっと入り込んでいくwacciの世界観になにわ男子らしい煌めきや、一段大人に成長したあたたかさや切なさもプラスされた珠玉のラブソングです。<br>また、全形態共通収録のカップリング曲「一輪華」はTVアニメ「結界師の一輪華」のオープニング主題歌。<br>アニメの世界観がそのまま楽曲になった様な、和風ファンタジーの幻想的な空気の中になにわ男子のクールで芯のある新たな魅力が際立ち、一輪の華のような凛とした強さと儚さを併せ持つエモーショナルなアップチューンです。",
+   "itemPrice": 1650,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kashiwayamusic/lcca-6321.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "《特典付:にゃにわん男子が“いっちゃんカワイイ”ダイカットステッカーセット（7枚セット）》なにわ男子 / Love Is Blind ＜初回限定盤2＞［CD+BD］"
+  },
+  "status": "published"
+ },
+ "4582515779931": {
+  "ai": {
+   "author": "",
+   "bonus_items": [
+    "\"Nyaniwa Danshi ga 'Itchan Kawaii'\" die-cut sticker set (set of 7)"
+   ],
+   "bonus_ja": [
+    "にゃにわん男子が“いっちゃんカワイイ”ダイカットステッカーセット（7枚セット）"
+   ],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "結界師の一輪華",
+   "summary": "This limited edition CD and DVD set by Naniwa Danshi includes the TV anime Kekkaishi no Ichirinka opening theme song \"Ichirinka\" along with a die-cut sticker set bonus.",
+   "title_en": "Love Is Blind [Limited Edition 2] [CD+DVD] - Naniwa Danshi",
+   "title_ja": "なにわ男子 / Love Is Blind ＜初回限定盤2＞［CD+DVD］"
+  },
+  "first_seen": "2026-12-22",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽アイドルの音楽ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kashiwayamusic_lcca-6323",
+   "isbn": "4582515779931",
+   "itemCaption": "橋口洋平（wacci）氏の書き下ろし楽曲！<br>なにわ男子、6年目のスタートは“目に見えない愛”がテーマの少し大人なラブソング。<br><br>「Love Is Blind」はメンバーの西畑大吾主演 テレビ朝日系 オシドラサタデー「僕と彼女の49日」の主題歌。<br>目に見えない、形のない存在である「愛」をテーマにした、大切な人への感謝の気持ちや人生の尊さを感じさせる1曲。<br>今作はwacciの橋口洋平氏による書き下ろし楽曲。聞く人すべての“暮らし”の中にそっと入り込んでいくwacciの世界観になにわ男子らしい煌めきや、一段大人に成長したあたたかさや切なさもプラスされた珠玉のラブソングです。<br>また、全形態共通収録のカップリング曲「一輪華」はTVアニメ「結界師の一輪華」のオープニング主題歌。<br>アニメの世界観がそのまま楽曲になった様な、和風ファンタジーの幻想的な空気の中になにわ男子のクールで芯のある新たな魅力が際立ち、一輪の華のような凛とした強さと儚さを併せ持つエモーショナルなアップチューンです。",
+   "itemPrice": 1650,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kashiwayamusic/lcca-6323.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "《特典付:にゃにわん男子が“いっちゃんカワイイ”ダイカットステッカーセット（7枚セット）》なにわ男子 / Love Is Blind ＜初回限定盤2＞［CD+DVD］"
+  },
+  "status": "published"
+ },
  "4988003679033": {
   "ai": {
    "author": "",
@@ -1906,8 +2038,8 @@
    "image": null,
    "isbn": "4988064677832",
    "itemCaption": "種別:CD 邦楽J-POP 発売日:2027/02/10 販売元:エイベックス・ミュージック・クリエイティヴ 登録日:2026/11/06 Dannie May ダニーメイ デカランド Dannie May DECALAND 4thフルアルバム 4thアルバム CD＋BD アルバム 特典:歌詞ブック 解説:Ｄａｎｎｉｅ　Ｍａｙ、４ｔｈ　フルアルバム『ＤＥＣＡＬＡＮＤ』。架空のテーマパーク“ＤＥＣＡＬＡＮＤ”を舞台に、３ボーカルのハーモニーと変幻自在で中毒性の高いサウンドによってバンドの新章を描き出す。「傲慢」「ネガティヴジャンキー」、ＴＶアニメ『鎧真伝サムライトルーパー』オープニング主題歌「ＢＡＤ　遺伝子」に加え、新録曲を収録。　（Ｃ）ＲＳ",
-   "itemPrice": 5407,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/starclub/rzcd-67783.html",
+   "itemPrice": 6380,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/dss/rzcd-67783.html",
    "kind": "cd",
    "publisherName": null,
    "salesDate": "2027年02月10日",
