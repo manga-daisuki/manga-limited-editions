@@ -1527,8 +1527,8 @@
    "image": null,
    "isbn": "4534530167118",
    "itemCaption": "■納期:発売日お届け<br>■発送倉庫:DVD倉庫（※神奈川県からの発送）<br>■種別:Blu-ray<br>■発売日:2027/03/31<br>■締切日:2027/02/11<br>■販売元:ソニー・ミュージック<br><br>■説明:完全生産限定版／144分／輸出不可<br><br>■カテゴリ_映像ソフト_アニメ・ゲーム・特撮_国内TV版<br>■登録日:2026/10/23",
-   "itemPrice": 17204,
-   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-16921.html",
+   "itemPrice": 16082,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/esdigital/11056676.html",
    "kind": "bluray",
    "publisherName": null,
    "salesDate": "2027年03月31日",
@@ -1750,6 +1750,35 @@
    "publisherName": "ソニーミュージック",
    "salesDate": "2026年12月09日",
    "title": "▼CD/秘めごと/TVアニメ『Battle Spirits(Re) 絶界の空』エンディング主題歌 パルス (CD+Blu-ray) (初回限定盤)"
+  },
+  "status": "published"
+ },
+ "4547366862102": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "SEKIRO: NO DEFEAT",
+   "summary": "This limited anime edition CD includes the opening theme song and instrumental tracks for SEKIRO: NO DEFEAT.",
+   "title_en": "KITAMI / KIN-GYO (Period Limited Production Edition / Anime Edition)",
+   "title_ja": "KITAMI / KIN-GYO（期間生産限定盤／アニメ盤）"
+  },
+  "first_seen": "2026-12-27",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "邦楽パンク、ソウルの音楽ソフト",
+   "image": null,
+   "isbn": "4547366862102",
+   "itemCaption": "種別:CD 邦楽ロック/ソウル 発売日:2027/01/13 販売元:ソニー・ミュージックソリューションズ 登録日:2026/12/24 KITAMI キタミ キンギョ KITAMI KIN-GYO KINGYO オカモトレイジ ソロプロジェクト SEKIRO: NO DEFEAT オープニング主題歌 シングル 内容:KIN-GYO／KIN-GYO （SEKIRO： NO DEFEAT op ver.）／KIN-GYO （Instrumental）／KIN-GYO （SEKIRO： NO DEFEAT op ver. Instrumental）",
+   "itemPrice": 1650,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/dss/bvcl-1569.html",
+   "kind": "cd",
+   "publisherName": null,
+   "salesDate": "2027年01月13日",
+   "title": "KITAMI / KIN-GYO（期間生産限定盤／アニメ盤） [CD]"
   },
   "status": "published"
  },
@@ -3194,6 +3223,25 @@
    "title": "SE-MOOK  ロマンシング サガ3 デスティニーユナイテッド　公式ガイドブック＋設定画集　宿命の冒険記"
   },
   "status": "published"
+ },
+ "9784434392368": {
+  "first_seen": "2026-12-27",
+  "reason": "The record is for a botanical art book (plant illustrations) not tied to a manga, anime, or game work, nor to a manga artist or illustrator.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "芸術関連の本全般",
+   "image": null,
+   "isbn": "9784434392368",
+   "itemCaption": "著者：脇田安大<br>出版社：智書房",
+   "itemPrice": 1980,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784434392368.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年01月13日",
+   "title": "植物画集　山の花旅 - 伊勢神宮の森から山梨、霧ヶ峰へ （初版）"
+  },
+  "status": "excluded"
  },
  "9784575382655": {
   "ai": {
