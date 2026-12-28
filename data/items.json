@@ -3364,6 +3364,25 @@
   },
   "status": "published"
  },
+ "9784768333785": {
+  "first_seen": "2026-12-29",
+  "reason": "Art book is a fine-art book not tied to a manga, anime, or game work.",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "芸術関連の本全般",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kinokuniya_9784768333785",
+   "isbn": "9784768333785",
+   "itemCaption": "著者：アジサカコウジ<br>出版社：玄光社",
+   "itemPrice": 4950,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/kinokuniya/9784768333785.html",
+   "kind": "artbook",
+   "publisherName": null,
+   "salesDate": "2027年02月17日",
+   "title": "アジサカコウジ画集"
+  },
+  "status": "excluded"
+ },
  "9784775323076": {
   "ai": {
    "author": "",
