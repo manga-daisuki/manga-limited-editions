@@ -878,5 +878,16 @@
   "note": "",
   "published": 1,
   "rejected": 0
+ },
+ {
+  "date": "2027-01-01",
+  "errors": 0,
+  "excluded": 0,
+  "fetched": 78,
+  "live": 110,
+  "new": 1,
+  "note": "",
+  "published": 1,
+  "rejected": 0
  }
 ]

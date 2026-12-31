@@ -1615,6 +1615,35 @@
   },
   "status": "published"
  },
+ "4534530167699": {
+  "ai": {
+   "author": "",
+   "bonus_items": [],
+   "bonus_ja": [],
+   "edition_type": "Limited Edition",
+   "publisher": "",
+   "series_ja": "業物語",
+   "summary": "A limited Blu-ray edition of the anime Wazamonogatari: Karen Ogre.",
+   "title_en": "Wazamonogatari: Karen Ogre [Limited Edition]",
+   "title_ja": "「業物語」/かれんオウガ [完全生産限定版]"
+  },
+  "first_seen": "2027-01-01",
+  "source": {
+   "author": null,
+   "availability": "preorder",
+   "category": "テレビアニメの映像ソフト",
+   "image": "https://item-shopping.c.yimg.jp/i/j/neowing_anzx-16891",
+   "isbn": "4534530167699",
+   "itemCaption": "【送料無料】2027/04/28発売 アニメ/「業物語」/かれんオウガ [完全生産限定版]、メディア：Blu-ray、発売日：2027/04/28、商品コード：ANZX-16891、JANコード/ISBNコード：4534530167699",
+   "itemPrice": 7084,
+   "itemUrl": "https://store.shopping.yahoo.co.jp/neowing/anzx-16891.html",
+   "kind": "bluray",
+   "publisherName": null,
+   "salesDate": "2027年04月28日",
+   "title": "【送料無料】[Blu-ray]/アニメ/「業物語」/かれんオウガ [完全生産限定版]"
+  },
+  "status": "published"
+ },
  "4534530167750": {
   "ai": {
    "author": "",
