@@ -900,5 +900,16 @@
   "note": "",
   "published": 2,
   "rejected": 0
+ },
+ {
+  "date": "2027-01-02",
+  "errors": 0,
+  "excluded": 0,
+  "fetched": 80,
+  "live": 109,
+  "new": 0,
+  "note": "",
+  "published": 0,
+  "rejected": 0
  }
 ]
